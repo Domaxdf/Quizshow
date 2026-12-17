@@ -267,6 +267,9 @@ body.play{background:radial-gradient(ellipse at 50% 0%,#4a1aa0,#12052e 60%);min-
 .buzzer.other{background:radial-gradient(circle at 40% 35%,#6a5a9a,#2a1f50);color:#ddd;font-size:28px}
 .buzzer:active{transform:scale(.95)}
 @keyframes pulse{50%{box-shadow:0 0 80px #ff2050}}
+.plw{max-width:1500px}.pstage{position:relative;width:100%;aspect-ratio:16/9;overflow:hidden;border-radius:14px;border:1px solid var(--line);background:#05010f}.pstage #stage{pointer-events:none}
+@media(min-width:900px){.plw{display:grid;grid-template-columns:minmax(0,1fr) 340px;align-items:start;gap:16px}.plw .pstage{position:sticky;top:16px}.plw #pui{display:flex;flex-direction:column;gap:14px}.plw .buzzer{width:260px;height:260px}}
+@media(max-width:899px){.plw #pui{display:flex;flex-direction:column;gap:14px}.plw .buzzer{width:min(60vw,240px);height:min(60vw,240px);font-size:34px}}
 .pscores div{display:flex;justify-content:space-between;padding:4px 0;border-bottom:1px solid #ffffff12}
 .conn{text-align:center;color:var(--mut);font-size:13px}
 </style>
@@ -459,8 +462,10 @@ let TAB='ctl',peer=null,conns=[],peerStatus='aus',popups=[],pendingRender=false,
 function save(){clearTimeout(saveT);saveT=setTimeout(()=>{try{localStorage.setItem('qs.state',JSON.stringify({...S,fx:null}))}catch(e){}},150)}
 function saveShow(){try{localStorage.setItem('qs.show',JSON.stringify(SHOW));localStorage.setItem('qs.showBase',JSON.stringify(window.QUIZ||FALLBACK_SHOW))}catch(e){toast('Speichern fehlgeschlagen: '+e.message)}}
 function stateMsg(){return{t:'state',s:S,show:SHOW,ts:now()}}
+function rawQ(){const r=SHOW.rounds[S.round];if(!r)return null;if(r.type==='board')return S.cell&&r.categories[S.cell.c]?r.categories[S.cell.c].questions[S.cell.q]:null;if(r.type==='final'&&S.fin&&['tiebreak','tbreveal'].includes(S.fin.phase))return(r.tiebreak||[])[S.fin.tb]||null;return(r.items||[])[S.item]||null}
+function playerStateMsg(){const cq=S.reveal&&S.screen==='question'?rawQ():null;const show=JSON.parse(JSON.stringify(SHOW,function(k,v){return k==='a'&&this!==cq?undefined:v}));const st=JSON.parse(JSON.stringify({...S,audio:{playing:false,pos:0},guesses:S.reveal?S.guesses:{},finUndo:null}));return{t:'state',s:st,show,ts:now()}}
 function broadcast(){const m=stateMsg();try{bcM&&bcM.postMessage(m)}catch(e){}popups=popups.filter(w=>w&&!w.closed);popups.forEach(w=>{try{w.postMessage(m,'*')}catch(e){}});const pf=$('#preview');if(pf&&pf.contentWindow)try{pf.contentWindow.postMessage(m,'*')}catch(e){}
- conns.forEach(c=>{if(!c.open)return;try{if(c.role==='overlay')c.send(m);else if(c.role==='player')c.send(playerView(c.pid))}catch(e){}})}
+ let pm=null;conns.forEach(c=>{if(!c.open)return;try{if(c.role==='overlay')c.send(m);else if(c.role==='player'){c.send(playerView(c.pid));c.send(pm=pm||playerStateMsg())}}catch(e){}})}
 function update(rerender=true){save();broadcast();syncAudio(S);preloadAudio(S,SHOW);if(rerender)renderMod()}
 function emit(n){S.fx={id:uid(),n};if(isAudioWin(S))playSfx(n)}
 function toast(t){const d=document.createElement('div');d.className='toast';d.textContent=t;document.body.appendChild(d);setTimeout(()=>d.remove(),2600)}
@@ -776,18 +781,23 @@ function runPlay(){document.body.className='play';document.title='Quizshow – B
   if(pr){try{pr.destroy()}catch(e){}}pr=new Peer(undefined,peerOpts(PARAMS.peer));
   pr.on('open',()=>{conn=pr.connect(roomPeerId(room),{reliable:true});
    conn.on('open',()=>{conn.send({t:'join',name:me.name,avatar:me.avatar,pid:me.pid});setStatus('Verbunden')});
-   conn.on('data',d=>{if(d.t==='joined'){me.pid=d.pid;localStorage.setItem('qs.p.pid',d.pid);joined=true}if(d.t==='pv'){pv=d;pressed=false;draw()}});
+   conn.on('data',d=>{if(d.t==='joined'){me.pid=d.pid;localStorage.setItem('qs.p.pid',d.pid);joined=true}if(d.t==='pv'){pv=d;pressed=false;draw()}if(d.t==='state')applyStage(d)});
    conn.on('close',()=>{setStatus('Verbindung verloren – verbinde neu…');joined&&draw();setTimeout(connect,2000)})});
   pr.on('error',e=>{if(e.type==='peer-unavailable'){setStatus('Raum „'+room+'“ nicht gefunden. Läuft die Show schon? Neuer Versuch…');setTimeout(connect,4000)}else{setStatus('Fehler: '+e.type+' – neuer Versuch…');setTimeout(connect,4000)}})}
- function draw(){if(!pv)return;const og=$('#gv'),keep=og&&document.activeElement===og?og.value:null;const b=pv.buzz,q=pv.q;let cls='',lbl='';
+ let pst=null,pshow=null,prevKey='';
+ function skeleton(){if($('#pui'))return;app.innerHTML=`<div class="pl plw"><div class="pstage"><div id="pbg" class="bg-neon"><div id="stage"><div class="beams"><i></i><i></i><i></i><i></i></div><div class="floor"></div><div id="view"></div></div></div></div><div id="pui"></div></div>`;
+  const wrap=$('.pstage'),fit=()=>{const st=$('#stage');if(st)st.style.transform=`scale(${wrap.clientWidth/1920})`};try{new ResizeObserver(fit).observe(wrap)}catch(e){addEventListener('resize',fit)}fit()}
+ function applyStage(m){if(m.ts)clockOff=Math.round(now()-m.ts);pst=m.s;pshow=m.show;skeleton();const bg=pst.settings.bg;$('#pbg').className='bg-'+(bg==='transparent'||bg==='green'||!bg?'neon':bg);const view=$('#view');const {key,html}=overlayMarkup(pst,pshow,prevKey);prevKey=key;view.innerHTML=html;liveTick(view,pst,pshow)}
+ (function loop(){const v=$('#view');if(pst&&v)liveTick(v,pst,pshow);requestAnimationFrame(loop)})();
+ function draw(){if(!pv)return;skeleton();const og=$('#gv'),keep=og&&document.activeElement===og?og.value:null;const b=pv.buzz,q=pv.q;let cls='',lbl='';
   if(pv.me.out){cls='other';lbl='Du bist raus 😢'}else if(pv.fin&&pv.fin.phase==='play'){cls=pv.fin.turn?'me':'other';lbl=pv.fin.turn?'Du bist dran!<br><small style="font-size:20px">Antworte im Discord</small>':esc(pv.fin.cur)+'<br>ist dran'}else if(b.me){cls='me';lbl='Du bist dran!'}else if(b.winner){cls='other';lbl=esc(b.winner)+'<br>war schneller'}else if(b.locked){cls='other';lbl='Für diese Frage gesperrt'}else if(b.open){cls='open';lbl='BUZZ!'}else{cls='';lbl='Warte…'}
   if(pressed&&!b.me&&!b.winner)lbl='…';
   const est=q&&q.type==='estimate';
-  app.innerHTML=`<div class="pl"><div class="card me" style="border-color:${esc(pv.me.color)}"><span class="av">${esc(pv.me.avatar)}</span><span class="nm">${esc(pv.me.name)}${pv.fin?`<br><span class="lives">${Array.from({length:pv.fin.per},(_,i)=>{const x=pv.fin.fh[i];return `<span class="${x===true?'y':x===false?'n':''}">${x===true?'✓':x===false?'✗':''}</span>`}).join('')}</span>`:''}</span><span class="sc">${fmtNum(pv.me.score)}</span></div>
+  $('#pui').innerHTML=`<div class="card me" style="border-color:${esc(pv.me.color)}"><span class="av">${esc(pv.me.avatar)}</span><span class="nm">${esc(pv.me.name)}${pv.fin?`<br><span class="lives">${Array.from({length:pv.fin.per},(_,i)=>{const x=pv.fin.fh[i];return `<span class="${x===true?'y':x===false?'n':''}">${x===true?'✓':x===false?'✗':''}</span>`}).join('')}</span>`:''}</span><span class="sc">${fmtNum(pv.me.score)}</span></div>
    <div class="card pq">${q?`<div class="cat">${esc(q.cat)}${q.points&&!pv.fin?' · '+q.points+' Punkte':''}${q.label?' · '+esc(q.label):''}</div><div class="tx">${esc(q.text)}</div>${pv.answer?`<div class="an">Lösung: ${esc(pv.answer)}</div>`:''}`:`<div class="cat">${esc(pv.round)}</div><div class="tx">${pv.screen==='board'?'Das Board wird gezeigt – gleich kommt die nächste Frage.':pv.screen==='podium'?'Siegerehrung! 🏆':'Gleich geht\'s los…'}</div>`}</div>
    ${est?`<div class="card"><label class="hint">Deine Schätzung ${q.unit?'('+esc(q.unit)+')':''}</label><div class="row" style="flex-wrap:nowrap"><input type="text" inputmode="decimal" id="gv" style="font-size:26px" value="${pv.myGuess!=null?esc(pv.myGuess):''}" ${pv.guessOpen?'':'disabled'}><button class="btn gold" id="gs" ${pv.guessOpen?'':'disabled'}>Senden</button></div><p class="conn">${pv.myGuess!=null?'Gesendet: '+fmtNum(pv.myGuess):pv.guessOpen?'Tippe deine Zahl ein':'Schätzen ist geschlossen'}</p></div>`
    :`<div class="buzzer ${cls}" id="bz">${lbl}</div><p class="conn">Tippen oder Leertaste drücken</p>`}
-   <div class="card pscores">${pv.players.map((x,i)=>`<div><span>${i+1}. ${esc(x.avatar)} ${esc(x.name)}</span><b>${fmtNum(x.score)}</b></div>`).join('')}</div><p class="conn" id="pst">${esc(status)}</p></div>`;
+   <div class="card pscores">${pv.players.map((x,i)=>`<div><span>${i+1}. ${esc(x.avatar)} ${esc(x.name)}</span><b>${fmtNum(x.score)}</b></div>`).join('')}</div><p class="conn" id="pst">${esc(status)}</p>`;
   const bz=$('#bz');if(bz)bz.addEventListener('pointerdown',e=>{e.preventDefault();buzz()});
   if(keep!=null){const g=$('#gv');if(g&&!g.disabled){g.value=keep;g.focus()}}
   const gs=$('#gs');if(gs)gs.onclick=()=>{const v=$('#gv').value.trim();if(v&&conn&&conn.open){conn.send({t:'guess',v})}}}
