@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
 <title>Quizshow</title>
-<script src="quiz.js"></script>
+<script>document.write('<script src="quiz.js?v='+Date.now()+'"><\/script>')</script>
 <style>
 :root{--bg1:#0b0420;--bg2:#1a0838;--pur:#8b3dff;--pink:#ff3fd2;--cyan:#30e0ff;--gold:#ffc83d;--gold2:#ff9d00;--green:#3dff8b;--red:#ff4060;
 --panel:rgba(22,12,56,.88);--line:rgba(160,120,255,.35);--txt:#f3eeff;--mut:#a99cc9}
@@ -320,7 +320,8 @@ const SFX={
 function playSfx(n){try{SFX[n]&&SFX[n][1]()}catch(e){console.warn(e)}}
 
 /* =================== Show & Zustand =================== */
-function loadShow(){try{const s=localStorage.getItem('qs.show');if(s)return JSON.parse(s)}catch(e){}return clone(window.QUIZ||FALLBACK_SHOW)}
+function loadShow(){const base=JSON.stringify(window.QUIZ||FALLBACK_SHOW);try{const s=localStorage.getItem('qs.show');if(s){if(localStorage.getItem('qs.showBase')===base)return JSON.parse(s);localStorage.setItem('qs.show.backup',s);localStorage.removeItem('qs.show');SHOW_UPDATED=true}}catch(e){}return JSON.parse(base)}
+let SHOW_UPDATED=false;
 let SHOW=MODE==='mod'?loadShow():{title:'',rounds:[]};
 function freshState(){return{screen:'title',round:0,cell:null,item:0,used:{},reveal:false,players:[],buzz:{open:false,winner:null,locked:[]},
  timer:{dur:30,left:30,running:false,endsAt:0,show:false},pixel:{running:false,startedAt:0,elapsed:0,dur:25},audio:{playing:false,pos:0},
@@ -456,7 +457,7 @@ function runOverlay(){document.body.className='overlay';document.title='Quizshow
    ==================================================================== */
 let TAB='ctl',peer=null,conns=[],peerStatus='aus',popups=[],pendingRender=false,saveT=null;
 function save(){clearTimeout(saveT);saveT=setTimeout(()=>{try{localStorage.setItem('qs.state',JSON.stringify({...S,fx:null}))}catch(e){}},150)}
-function saveShow(){try{localStorage.setItem('qs.show',JSON.stringify(SHOW))}catch(e){toast('Speichern fehlgeschlagen: '+e.message)}}
+function saveShow(){try{localStorage.setItem('qs.show',JSON.stringify(SHOW));localStorage.setItem('qs.showBase',JSON.stringify(window.QUIZ||FALLBACK_SHOW))}catch(e){toast('Speichern fehlgeschlagen: '+e.message)}}
 function stateMsg(){return{t:'state',s:S,show:SHOW,ts:now()}}
 function broadcast(){const m=stateMsg();try{bcM&&bcM.postMessage(m)}catch(e){}popups=popups.filter(w=>w&&!w.closed);popups.forEach(w=>{try{w.postMessage(m,'*')}catch(e){}});const pf=$('#preview');if(pf&&pf.contentWindow)try{pf.contentWindow.postMessage(m,'*')}catch(e){}
  conns.forEach(c=>{if(!c.open)return;try{if(c.role==='overlay')c.send(m);else if(c.role==='player')c.send(playerView(c.pid))}catch(e){}})}
@@ -759,7 +760,7 @@ function runMod(){document.body.className='mod';document.title='Quizshow – Mod
   if(S.pixel.running&&pixelProg(S,now())>=1){pausePixel();ch=true}if(ch)update()},150);
  (function loop(){const m=$('#modmain');if(m&&TAB==='ctl')liveTick(m,S,SHOW);else audioTick(S);requestAnimationFrame(loop)})();
  window.addEventListener('beforeunload',e=>{if(peer){e.preventDefault();e.returnValue=''}});
- renderMod();if(S.settings.roomCode&&localStorage.getItem('qs.autoroom')!=='0'&&PARAMS.autoroom==='1')startRoom()}
+ renderMod();if(SHOW_UPDATED)setTimeout(()=>toast('Neue Fragen aus quiz.js geladen'),300);if(S.settings.roomCode&&localStorage.getItem('qs.autoroom')!=='0'&&PARAMS.autoroom==='1')startRoom()}
 
 /* ====================================================================
    SPIELER  (Buzzer-Seite für die Discord-Leute)
