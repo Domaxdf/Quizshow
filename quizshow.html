@@ -44,6 +44,7 @@ kbd{font-size:11px;background:#0008;border:1px solid #fff3;border-radius:4px;pad
 .mboard .t{background:linear-gradient(180deg,#2b2bb0,#16167a);border:1px solid #5a6dff;border-radius:6px;color:var(--gold);font-weight:900;font-size:20px;padding:10px 0;cursor:pointer;text-align:center}
 .mboard .t:hover{filter:brightness(1.3)}
 .mboard .t.used{background:#140d33;color:#4a3f70;border-color:#2b2255}
+.mboard .t{position:relative}.mboard .t .undo{position:absolute;top:2px;right:2px;font-size:12px;line-height:1;padding:3px 5px;border-radius:5px;border:1px solid #5a6dff;background:#2b2bb0;color:#fff;cursor:pointer}.mboard .t .undo:hover{background:#4a4aff}
 .mboard .t .ty{display:block;font-size:10px;color:#aab;font-weight:600}
 .qpanel .meta{display:flex;gap:8px;align-items:center;margin-bottom:8px;flex-wrap:wrap}
 .chip{background:#3a1f8f;border-radius:20px;padding:3px 12px;font-size:13px;font-weight:700}
@@ -569,14 +570,14 @@ function renderMod(){const main=$('#modmain');if(!main)return;
 function renderTop(){const t=$('#mtop');if(!t)return;t.innerHTML=`<span class="logo">♛ ${esc(SHOW.title||'Quizshow')}</span>${[['ctl','🎮 Steuerung'],['edit','📝 Show-Editor'],['players','👥 Spieler & Raum'],['set','⚙️ Einstellungen']].map(([k,l])=>`<button class="tab ${TAB===k?'on':''}" data-tab="${k}">${l}</button>`).join('')}<span class="sp"></span><span class="status">Raum: <b style="color:${peerStatus==='online'?'var(--green)':'var(--mut)'}">${esc(peerStatus)}</b>${S.settings.roomCode?' · Code <b>'+esc(S.settings.roomCode)+'</b>':''}</span><button class="btn pri" data-act="openOverlay">📺 Overlay-Fenster</button>`}
 
 function ctlMarkup(){const r=SHOW.rounds[S.round];const q=curQ();
- const left=`<div class="box"><h3>Bildschirm</h3>${[['title','🏠 Titel'],['lobby','👥 Lobby'],['intro','🎬 Runden-Intro'],['scores','📊 Punktestand'],['podium','🏆 Siegerehrung']].map(([k,l])=>`<button class="btn full ${S.screen===k?'on':''}" data-act="screen" data-v="${k}">${l}</button>`).join('')}<button class="btn full gold" data-act="start">▶ ${r&&r.type==='board'?'Board zeigen':'Runde spielen'}</button></div>
+ const left=`<div class="box"><h3>Bildschirm</h3>${[['title','🏠 Titel'],['lobby','👥 Lobby'],['intro','🎬 Runden-Intro'],['scores','📊 Punktestand'],['podium','🏆 Siegerehrung'],['blank','🙈 Leer (nichts zeigen)']].map(([k,l])=>`<button class="btn full ${S.screen===k?'on':''}" data-act="screen" data-v="${k}">${l}</button>`).join('')}${r&&r.type==='board'&&S.screen==='board'?`<button class="btn full gold" data-act="screen" data-v="blank">🙈 Board ausblenden</button>`:`<button class="btn full gold" data-act="start">▶ ${r&&r.type==='board'?'Board zeigen':'Runde spielen'}</button>`}</div>
   <div class="box rounds"><h3>Runden</h3>${SHOW.rounds.map((x,i)=>`<button class="btn full ${i===S.round?'on':''}" data-act="round" data-v="${i}"><span>${i+1}. ${esc(x.name)}</span><small style="color:var(--mut)">${RTYPES[x.type]||x.type}</small></button>`).join('')}</div>
   ${r&&r.type!=='board'?`<div class="box"><h3>Fragen dieser Runde</h3>${(r.items||[]).map((it,i)=>`<button class="btn full sm ${S.screen==='question'&&S.item===i?'on':''}" data-act="openItem" data-v="${i}">${i+1}. ${esc(String(it.q||it.a||it.media||'').slice(0,34))}</button>`).join('')}</div>`:''}`;
  let center='';
  if(r&&r.type==='final'&&(S.screen==='question'||S.fin.phase!=='idle'))center=finalPanel(q,r,q&&q.type==='estimate'?questionPanel(q,r,true):'');
  else if(S.screen==='question'&&q)center=questionPanel(q,r);
- else if(r&&r.type==='board'){const used=S.used[S.round]||{};const rows=Math.max(0,...r.categories.map(c=>c.questions.length));let g='';r.categories.forEach(c=>g+=`<div class="h">${esc(c.name)}</div>`);for(let qi=0;qi<rows;qi++)r.categories.forEach((c,ci)=>{const x=c.questions[qi];g+=x?`<div class="t ${used[ci+'-'+qi]?'used':''}" data-act="openCell" data-c="${ci}" data-q="${qi}">${esc(x.points)}<span class="ty">${QTYPES[x.type||'text']}</span></div>`:'<div></div>'});
-  center=`<div class="box"><h3>${esc(r.name)} – Frage anklicken zum Öffnen</h3><div class="mboard" style="grid-template-columns:repeat(${r.categories.length},1fr)">${g}</div><p class="hint">Bereits gespielte Felder sind dunkel und lassen sich trotzdem erneut öffnen.</p></div>`}
+ else if(r&&r.type==='board'){const used=S.used[S.round]||{};const rows=Math.max(0,...r.categories.map(c=>c.questions.length));let g='';r.categories.forEach(c=>g+=`<div class="h">${esc(c.name)}</div>`);for(let qi=0;qi<rows;qi++)r.categories.forEach((c,ci)=>{const x=c.questions[qi];g+=x?`<div class="t ${used[ci+'-'+qi]?'used':''}" data-act="openCell" data-c="${ci}" data-q="${qi}">${used[ci+'-'+qi]?`<button class="undo" data-act="unuse" data-c="${ci}" data-q="${qi}" title="Wieder freigeben">↺</button>`:''}${esc(x.points)}<span class="ty">${QTYPES[x.type||'text']}</span></div>`:'<div></div>'});
+  center=`<div class="box"><h3>${esc(r.name)} – Frage anklicken zum Öffnen</h3><div class="mboard" style="grid-template-columns:repeat(${r.categories.length},1fr)">${g}</div><p class="hint">Bereits gespielte Felder sind dunkel und lassen sich trotzdem erneut öffnen. Mit ↺ machst du ein Feld wieder frei (z. B. nach einem Verklicker).</p>${Object.keys(used).length?`<button class="btn sm" data-act="resetBoard">↺ Alle Felder dieser Runde wieder freigeben</button>`:''}</div>`}
  else center=`<div class="box"><h3>${r?esc(r.name):'Keine Runde'}</h3><p class="hint">${r?esc(RDESC[r.type]||''):'Lege im Show-Editor eine Runde an.'}</p>${r?`<button class="btn gold" data-act="start">▶ Runde spielen</button>`:''}</div>`;
  center+=`<div class="box"><h3>Tastenkürzel</h3><div class="hint">Leertaste Buzzer frei/sperren · R richtig · F falsch · A Lösung · N nächste Frage · B zurück zum Board · T Timer · P Pixelbild start/pause · 1–9 Buzzer für Spieler 1–9 (wenn jemand im Discord ruft)</div></div>`;
  const T=S.timer;
@@ -708,6 +709,8 @@ function onModClick(e){const b=e.target.closest('[data-act],[data-tab],[data-cop
   case 'padd':S.players.push(newPlayer());return update();
   case 'pdel':S.players=S.players.filter(p=>p.id!==id);return update();
   case 'pmove':{const i=S.players.findIndex(p=>p.id===id);if(i>0){const [p]=S.players.splice(i,1);S.players.splice(i-1,0,p)}return update()}
+  case 'unuse':{const u=S.used[S.round];if(u)delete u[b.dataset.c+'-'+b.dataset.q];return update()}
+  case 'resetBoard':S.used[S.round]={};return update();
   case 'resetScores':S.players.forEach(p=>{p.score=0;p.fh=[];p.out=false});S.fin=freshFin();return update();
   case 'resetGame':S.players.forEach(p=>{p.score=0;p.fh=[];p.out=false});S.fin=freshFin();S.used={};S.cell=null;S.item=0;S.round=0;S.reveal=false;S.screen='title';return update();
   case 'exportShow':return exportShow();

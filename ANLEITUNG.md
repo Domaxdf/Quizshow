@@ -39,6 +39,8 @@ Ohne Online-Raum kannst du mit den Tasten **1 bis 9** für Spieler 1 bis 9 buzze
 - **Schätzfragen:** Alle tippen ihre Zahl auf der Buzzer-Seite ein (oder du trägst sie ein). Wer am nächsten dran ist, bekommt die Punkte.
 - **Finale „Last One Standing“:** Reihum bekommt jede Person zufällige Fragen aus dem Pool, standardmäßig 5 pro Durchgang. Du wertest mit R und F. Nach dem Durchgang fliegt raus, wer die meisten Fehler hat. Bei Gleichstand gibt es ein Stechen per Schätzfrage, wer am weitesten daneben liegt, fliegt. Danach werden die Fehler zurückgesetzt, und es geht weiter, bis nur noch eine Person übrig ist.
 
+**Board ausblenden und Felder zurücksetzen:** Solange das Board zu sehen ist, wird der gelbe Knopf zu „🙈 Board ausblenden“. Dann sehen die Zuschauer nur noch die leere Bühne. Das geht auch jederzeit mit „🙈 Leer (nichts zeigen)“. Gespielte Felder haben im Pult oben rechts einen kleinen ↺-Knopf, damit machst du sie wieder frei. Unter dem Board setzt „Alle Felder dieser Runde wieder freigeben“ die ganze Runde zurück, die Punkte bleiben dabei erhalten.
+
 **Einzelspiel oder große Gameshow:** Spiel einfach nur eine Runde (z. B. nur das Board) oder alle nacheinander. Die Punkte zählen über alle Runden. Mit „📊 Punktestand“ und „🏆 Siegerehrung“ zeigst du Zwischenstände und das Ende.
 
 ## Fragen bearbeiten
