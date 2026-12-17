@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Quizshow Roadmap</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0b0420;--bg2:#1a0838;--card:#241048;--line:#3a1e6b;--ink:#f3eeff;--mut:#b3a6d4;--gold:#ffc83d;--pink:#ff3fd2;--cyan:#30e0ff;--green:#3dff8b;--red:#ff4060}
+:root[data-theme=light]{color-scheme:light;--bg:#f4efff;--bg2:#e7dcff;--card:#fff;--line:#d3c3f5;--ink:#1b0b3a;--mut:#5d4e80;--gold:#b37a00;--pink:#c0129a;--cyan:#0a7f99;--green:#0b8a45;--red:#c4203c}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:radial-gradient(1200px 500px at 20% -10%,var(--bg2),transparent),var(--bg);color:var(--ink);font:16px/1.5 Nunito,system-ui,sans-serif;overflow-x:clip;min-height:100vh}
+header,main{max-width:1400px;margin:0 auto;padding:0 16px}
+header{padding-top:28px;display:flex;flex-wrap:wrap;gap:12px 28px;align-items:end;justify-content:space-between}
+h1{font:400 clamp(32px,5vw,50px)/1.05 "Lilita One",sans-serif;margin:0;color:var(--gold)}
+header p{margin:6px 0 0;color:var(--mut)}
+.prog{flex:1 1 280px;max-width:460px}
+.prog b{font-size:28px;color:var(--green)}
+.bar{height:12px;background:var(--line);border-radius:99px;overflow:hidden;margin-top:6px}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--green),var(--cyan));transition:width .4s}
+form.add{display:flex;flex-wrap:wrap;gap:8px;margin:22px auto 18px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:10px}
+input,select,textarea,button{font:inherit;font-size:16px;color:inherit}
+input,select,textarea{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px 12px;min-height:44px}
+form.add input{flex:3 1 260px}
+form.add select{flex:1 1 150px}
+button{cursor:pointer;border:0;border-radius:10px;min-height:44px;padding:0 16px;background:var(--line)}
+button.go{background:var(--gold);color:#1b0b3a;font-weight:800}
+:focus-visible{outline:3px solid var(--cyan);outline-offset:2px}
+.tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:14px}
+.tools input{flex:1 1 220px}
+.board{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;padding-bottom:40px;align-items:start}
+@media(max-width:1000px){.board{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.board{grid-template-columns:minmax(0,1fr)}}
+.col{background:color-mix(in srgb,var(--card) 60%,transparent);border:1px solid var(--line);border-top:4px solid var(--c);border-radius:16px;padding:12px;min-height:160px}
+.col.over{outline:3px dashed var(--c)}
+.col h2{font:400 22px/1.1 "Lilita One",sans-serif;margin:2px 2px 10px;display:flex;justify-content:space-between;color:var(--c)}
+.col h2 span{font:800 15px Nunito;color:var(--mut)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px;margin-bottom:8px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 10px}
+.card[draggable=true]{cursor:grab}
+.card input[type=checkbox]{width:24px;height:24px;min-height:0;margin:2px 0 0;accent-color:var(--green);cursor:pointer}
+.t{font-weight:700;overflow-wrap:anywhere;white-space:pre-wrap}
+.done .t{text-decoration:line-through;text-decoration-color:var(--green);color:var(--mut)}
+.n{grid-column:2;color:var(--mut);font-size:14px;white-space:pre-wrap;overflow-wrap:anywhere}
+.acts{grid-column:1/-1;display:flex;gap:4px;justify-content:flex-end;opacity:.55}
+.card:hover .acts,.card:focus-within .acts{opacity:1}
+.acts button{min-height:36px;min-width:40px;padding:0 10px;background:transparent;border:1px solid var(--line);font-size:14px}
+.acts button.del:hover{background:var(--red);color:#fff}
+.card textarea{grid-column:1/-1;width:100%;resize:vertical}
+.empty{color:var(--mut);font-size:14px;padding:8px 4px}
+#msg{color:var(--mut);margin:0 0 12px}
+#msg.err{color:var(--red)}
+@media(prefers-reduced-motion:reduce){.bar i{transition:none}}
+</style>
+<style>.card{grid-template-columns:auto minmax(0,1fr)}.mark{width:22px;height:22px;border-radius:6px;border:2px solid var(--line);margin-top:2px;display:grid;place-items:center;font-weight:800;color:#0b0420}.done .mark{background:var(--green);border-color:var(--green)}header a{color:var(--cyan)}</style>
+</head>
+<body>
+<header>
+  <div><h1>Quizshow Roadmap</h1><p>Was schon online ist und was noch kommt. <span id="stand"></span></p></div>
+  <div class="prog"><b id="pct">0 %</b> <span id="cnt">online</span><div class="bar"><i id="fill"></i></div></div>
+</header>
+<main>
+  <div class="tools" style="margin-top:22px"><input id="q" type="search" placeholder="Suchen …" aria-label="Suchen"></div>
+  <p id="msg">Lade Roadmap …</p>
+  <div class="board" id="board"></div>
+</main>
+<script>
+{
+const COLS=[
+  {id:'idee',name:'Ideen & Notizen',c:'var(--pink)'},
+  {id:'geplant',name:'Geplant',c:'var(--cyan)'},
+  {id:'arbeit',name:'In Arbeit',c:'var(--gold)'},
+  {id:'online',name:'Online',c:'var(--green)'}];
+const $=i=>document.getElementById(i);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let items=[];
+function render(){
+  const q=$('q').value.trim().toLowerCase();
+  const total=items.length,on=items.filter(x=>x.status==='online').length;
+  const p=total?Math.round(on/total*100):0;
+  $('pct').textContent=p+' %';$('cnt').textContent=`online (${on} von ${total})`;$('fill').style.width=p+'%';
+  $('board').innerHTML=COLS.map(col=>{
+    const list=items.filter(x=>x.status===col.id&&(!q||(x.text+' '+(x.note||'')).toLowerCase().includes(q)))
+      .sort((a,b)=>col.id==='online'?(b.updated||0)-(a.updated||0):(a.created||0)-(b.created||0));
+    return `<section class="col" style="--c:${col.c}"><h2>${col.name}<span>${list.length}</span></h2>${
+      list.map(x=>`<div class="card${x.status==='online'?' done':''}"><div class="mark" aria-label="${x.status==='online'?'erledigt':'offen'}">${x.status==='online'?'✓':''}</div><div class="t">${esc(x.text)}</div>${x.note?`<div class="n">${esc(x.note)}</div>`:''}</div>`).join('')||'<div class="empty">Noch nichts hier.</div>'}</section>`}).join('');
+}
+$('q').addEventListener('input',render);
+fetch('roadmap.json',{cache:'no-store'}).then(r=>r.json()).then(d=>{items=d.items||[];$('stand').textContent=d.stand?'Stand: '+d.stand:'';$('msg').hidden=true;render()})
+  .catch(()=>{$('msg').textContent='Die Roadmap konnte nicht geladen werden.'});
+}
+</script>
+</body>
+</html>

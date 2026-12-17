@@ -1,0 +1,166 @@
+{
+ "stand": "17.12.2026",
+ "items": [
+  {
+   "text": "Fragen-Board 1 + Doppel-Board",
+   "note": "Filme & Serien, Musik, Anime, Sport, Essen, Flaggen, Memes",
+   "status": "online",
+   "created": 1,
+   "updated": 1
+  },
+  {
+   "text": "Pixelquiz",
+   "note": "",
+   "status": "online",
+   "created": 2,
+   "updated": 2
+  },
+  {
+   "text": "Musikquiz",
+   "note": "",
+   "status": "online",
+   "created": 3,
+   "updated": 3
+  },
+  {
+   "text": "Schätzfragen",
+   "note": "",
+   "status": "online",
+   "created": 4,
+   "updated": 4
+  },
+  {
+   "text": "Finale „Last One Standing“",
+   "note": "",
+   "status": "online",
+   "created": 5,
+   "updated": 5
+  },
+  {
+   "text": "Show-Editor",
+   "note": "",
+   "status": "online",
+   "created": 6,
+   "updated": 6
+  },
+  {
+   "text": "Lobby",
+   "note": "",
+   "status": "online",
+   "created": 7,
+   "updated": 7
+  },
+  {
+   "text": "Online-Buzzer",
+   "note": "",
+   "status": "online",
+   "created": 8,
+   "updated": 8
+  },
+  {
+   "text": "Board ausblenden",
+   "note": "",
+   "status": "online",
+   "created": 9,
+   "updated": 9
+  },
+  {
+   "text": "Gespielte Felder zurücksetzen",
+   "note": "",
+   "status": "online",
+   "created": 10,
+   "updated": 10
+  },
+  {
+   "text": "Buzzer-Seite zeigt die Bühne (Board, Bilder, Fragen)",
+   "note": "",
+   "status": "online",
+   "created": 11,
+   "updated": 11
+  },
+  {
+   "text": "Sounds und Musik auf der Buzzer-Seite",
+   "note": "Mit Ton-Schalter und Lautstärke",
+   "status": "online",
+   "created": 12,
+   "updated": 12
+  },
+  {
+   "text": "Raumcode aus der Lobby entfernt",
+   "note": "",
+   "status": "online",
+   "created": 13,
+   "updated": 13
+  },
+  {
+   "text": "Moderator-Profilbild",
+   "note": "",
+   "status": "online",
+   "created": 14,
+   "updated": 14
+  },
+  {
+   "text": "Antwort-Textfeld nach dem Buzzern",
+   "note": "Antwort erscheint im Pult",
+   "status": "online",
+   "created": 15,
+   "updated": 15
+  },
+  {
+   "text": "Halbe Minuspunkte bei falscher Antwort",
+   "note": "",
+   "status": "online",
+   "created": 16,
+   "updated": 1797547300000
+  },
+  {
+   "text": "Wähl-Reihenfolge mit Rahmen",
+   "note": "",
+   "status": "online",
+   "created": 17,
+   "updated": 1797547300001
+  },
+  {
+   "text": "3-Sekunden-Countdown vor dem Buzzern",
+   "note": "",
+   "status": "online",
+   "created": 18,
+   "updated": 1797547300002
+  },
+  {
+   "text": "Overlay-Wackeln behoben",
+   "note": "",
+   "status": "online",
+   "created": 19,
+   "updated": 1797547300003
+  },
+  {
+   "text": "Mitspielen ohne Discord",
+   "note": "Antwort-Textfeld gibt es schon. Es fehlt noch: Zuschauer ohne Spielerplatz können mitmachen.",
+   "status": "geplant",
+   "created": 101,
+   "updated": 1797547300004
+  },
+  {
+   "text": "Eigene Musik fürs Musikquiz",
+   "note": "Urheberrecht beachten, nicht öffentlich auf GitHub hochladen",
+   "status": "geplant",
+   "created": 102,
+   "updated": 1797542329241
+  },
+  {
+   "text": "Kameras der Mitspieler in OBS einbinden",
+   "note": "",
+   "status": "geplant",
+   "created": 103,
+   "updated": 1797542331381
+  },
+  {
+   "text": "Twitch-VODs und Clips bei Musikrunden deaktivieren",
+   "note": "",
+   "status": "online",
+   "created": 104,
+   "updated": 1797542311470
+  }
+ ]
+}
