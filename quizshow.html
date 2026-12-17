@@ -22,7 +22,7 @@ body.mod{background:#0d0722;overflow:hidden}
 .mtop .sp{flex:1}
 .status{font-size:13px;color:var(--mut);margin-right:8px}
 .status b{color:var(--green)}
-#modmain{height:calc(100% - 52px);overflow:auto}
+body.mod #app{height:100%}#modmain{height:calc(100% - 52px);overflow:auto}
 .ctl{display:grid;grid-template-columns:270px 1fr 360px;gap:12px;padding:12px;min-height:100%}
 .box{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px;margin-bottom:12px}
 .box h3{margin:0 0 10px;font-size:13px;text-transform:uppercase;letter-spacing:.08em;color:var(--mut)}
@@ -78,7 +78,8 @@ textarea{resize:vertical;min-height:38px}
 .copy{display:flex;gap:6px}
 .copy input{flex:1;font-family:monospace;font-size:12px}
 .ed-round{display:grid;grid-template-columns:260px 1fr;gap:14px}
-.ed-q{display:grid;grid-template-columns:70px 110px 1fr 1fr 1.2fr 70px 70px 30px;gap:6px;align-items:start;margin-bottom:6px}
+.ed-q textarea{field-sizing:content;max-height:240px;overflow:auto}
+.ed-q{display:grid;grid-template-columns:70px 110px 2.2fr 1.4fr 1fr 64px 64px 30px;gap:6px;align-items:start;margin-bottom:6px}
 .ed-q.hdr{color:var(--mut);font-size:12px}
 .ed-cat{border:1px solid var(--line);border-radius:10px;padding:10px;margin-bottom:12px;background:#140b38}
 .medi{display:flex;gap:4px}
