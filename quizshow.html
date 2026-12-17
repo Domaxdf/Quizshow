@@ -465,6 +465,9 @@ let TAB='ctl',peer=null,conns=[],peerStatus='aus',popups=[],pendingRender=false,
 function save(){clearTimeout(saveT);saveT=setTimeout(()=>{try{localStorage.setItem('qs.state',JSON.stringify({...S,fx:null}))}catch(e){}},150)}
 function saveShow(){try{localStorage.setItem('qs.show',JSON.stringify(SHOW));localStorage.setItem('qs.showBase',JSON.stringify(window.QUIZ||FALLBACK_SHOW))}catch(e){toast('Speichern fehlgeschlagen: '+e.message)}}
 function stateMsg(){return{t:'state',s:S,show:SHOW,ts:now()}}
+function qkey(){return[S.round,S.screen,S.cell&&S.cell.c,S.cell&&S.cell.q,S.item,S.fin&&S.fin.phase,S.fin&&S.fin.turn,S.buzz.winner].join('|')}
+function canType(pid){const r=SHOW.rounds[S.round];if(S.screen!=='question'||S.reveal)return false;if(r&&r.type==='final')return S.fin.phase==='play'&&!S.fin.awaitNext&&S.fin.cur===pid;return S.buzz.winner===pid}
+function typedBox(){const t=S.typed;if(!t||t.k!==qkey())return'';const p=player(t.pid);return `<div class="wbanner" style="border-color:var(--cyan,#3ff);background:#0d2440">✍️ ${p?esc(p.name):''} schreibt: <span style="color:#fff;font-size:24px">„${esc(t.v)}“</span></div>`}
 function rawQ(){const r=SHOW.rounds[S.round];if(!r)return null;if(r.type==='board')return S.cell&&r.categories[S.cell.c]?r.categories[S.cell.c].questions[S.cell.q]:null;if(r.type==='final'&&S.fin&&['tiebreak','tbreveal'].includes(S.fin.phase))return(r.tiebreak||[])[S.fin.tb]||null;return(r.items||[])[S.item]||null}
 function playerStateMsg(){const cq=S.reveal&&S.screen==='question'?rawQ():null;const show=JSON.parse(JSON.stringify(SHOW,function(k,v){return k==='a'&&this!==cq?undefined:v}));const st=JSON.parse(JSON.stringify({...S,guesses:S.reveal?S.guesses:{},finUndo:null}));return{t:'state',s:st,show,ts:now()}}
 function broadcast(){const m=stateMsg();try{bcM&&bcM.postMessage(m)}catch(e){}popups=popups.filter(w=>w&&!w.closed);popups.forEach(w=>{try{w.postMessage(m,'*')}catch(e){}});const pf=$('#preview');if(pf&&pf.contentWindow)try{pf.contentWindow.postMessage(m,'*')}catch(e){}
@@ -554,13 +557,13 @@ function onPeerData(c,d){if(!d||typeof d!=='object')return;
   if(!p){p=newPlayer(name,d.avatar);S.players.push(p);toast(name+' ist beigetreten')}else{p.name=name;if(d.avatar)p.avatar=String(d.avatar).slice(0,4)}
   c.role='player';c.pid=p.id;p.online=true;c.send({t:'joined',pid:p.id});update();return}
  if(c.role!=='player')return;
- if(d.t==='buzz')A.buzz(c.pid);
+ if(d.t==='buzz')A.buzz(c.pid);if(d.t==='answer'&&canType(c.pid)){S.typed={pid:c.pid,v:String(d.v||'').slice(0,200),k:qkey()};emit('ding');update()}
  if(d.t==='guess'&&S.guessOpen){const rr=SHOW.rounds[S.round];if(rr&&rr.type==='final'&&!(S.fin.tied||[]).includes(c.pid))return;const v=Number(String(d.v).replace(',','.'));if(isFinite(v)){S.guesses[c.pid]=v;update()}}}
 function playerView(pid){const p=player(pid)||{};const q=curQ();const inQ=S.screen==='question'&&q;const r=SHOW.rounds[S.round]||{};const w=player(S.buzz.winner);
  return{t:'pv',title:SHOW.title,screen:S.screen,round:r.name||'',me:{name:p.name,avatar:p.avatar,score:p.score,color:p.color,out:!!p.out,hist:p.hist||[]},fin:r.type==='final'?{per:+(S.fin.perPlayer)||5,fh:p.fh||[],turn:S.fin.phase==='play'&&S.fin.cur===pid,cur:(player(S.fin.cur)||{}).name||'',phase:S.fin.phase,tied:(S.fin.tied||[]).includes(pid)}:null,
   players:[...S.players].sort((a,b)=>b.score-a.score).map(x=>({name:x.name,avatar:x.avatar,score:x.score,online:x.online})),
   q:inQ?{cat:q.cat,points:q.points,type:q.type,text:q.q,label:q.label,unit:q.unit||''}:null,reveal:S.reveal,answer:inQ&&S.reveal?String(q.type==='estimate'?fmtNum(q.a)+(q.unit?' '+q.unit:''):q.a):null,
-  buzz:{open:S.buzz.open,locked:S.buzz.locked.includes(pid),winner:w?w.name:null,me:S.buzz.winner===pid},guessOpen:S.guessOpen&&!(r.type==='final'&&!(S.fin.tied||[]).includes(pid)),myGuess:S.guesses[pid]}}
+  buzz:{open:S.buzz.open,locked:S.buzz.locked.includes(pid),winner:w?w.name:null,me:S.buzz.winner===pid},canType:canType(pid),typed:S.typed&&S.typed.pid===pid&&S.typed.k===qkey()?S.typed.v:null,guessOpen:S.guessOpen&&!(r.type==='final'&&!(S.fin.tied||[]).includes(pid)),myGuess:S.guesses[pid]}}
 
 /* ---------- Links ---------- */
 function baseUrl(){return location.href.split('#')[0].split('?')[0]}
@@ -605,7 +608,7 @@ function questionPanel(q,r,onlyExtra){const w=player(S.buzz.winner);let media=''
  const bz=q.type!=='estimate';
  return `<div class="box qpanel"><div class="meta"><span class="chip">${esc(q.cat)}</span>${r.type!=='final'?`<span class="chip g">${q.points} Punkte</span>`:''}<span class="chip">${QTYPES[q.type]||(q.type==='estimate'?'Schätzfrage':'Finale')}</span>${q.label?`<span class="hint">${esc(q.label)}</span>`:''}</div>
   <div class="qtext">${esc(q.q)}</div><div class="secret"><small>Lösung (nur du siehst das)</small>${esc(q.type==='estimate'?fmtNum(q.a)+' '+(q.unit||''):q.a)}</div>${media}
-  ${w?`<div class="wbanner">${esc(w.avatar)} ${esc(w.name)} hat gebuzzert!</div>`:''}
+  ${w?`<div class="wbanner">${esc(w.avatar)} ${esc(w.name)} hat gebuzzert!</div>`:''}${typedBox()}
   <div class="actions">${bz?`<button class="btn ${S.buzz.open?'ok':''}" data-act="buzzToggle">${S.buzz.open?'🔓 Buzzer offen':'🔒 Buzzer freigeben'}<kbd>Leer</kbd></button><button class="btn ok" data-act="correct" ${w?'':'disabled'}>✓ Richtig<kbd>R</kbd></button><button class="btn bad" data-act="wrong" ${w?'':'disabled'}>✗ Falsch<kbd>F</kbd></button>`:''}
   <button class="btn gold" data-act="reveal">${S.reveal?'🙈 Lösung verbergen':'👁 Lösung zeigen'}<kbd>A</kbd></button>
   ${r.type==='board'?`<button class="btn" data-act="toBoard">↩ Zurück zum Board<kbd>B</kbd></button>`:`<button class="btn" data-act="prev">◀ Vorherige</button><button class="btn pri" data-act="next">Nächste ▶<kbd>N</kbd></button>`}</div>
@@ -615,7 +618,7 @@ function finalPanel(q,r,extra){const F=S.fin,per=+F.perPlayer||5,cp=player(F.cur
  const nm=id=>{const p=player(id);return p?esc(p.avatar)+' '+esc(p.name):'?'};
  if(F.phase==='idle'){head=`<div class="wbanner">Finale noch nicht gestartet</div>`;acts=`<button class="btn gold" data-act="finStart">▶ Finale starten</button>`}
  else if(F.phase==='play'){const round=Math.floor((F.turn-(F.awaitNext?1:0))/Math.max(1,F.order.length))+1;
-  head=`<div class="wbanner">${cp?nm(cp.id):''} ist dran · Frage ${Math.min(per,round)} von ${per} · Durchgang ${F.pass}</div>`;
+  head=`<div class="wbanner">${cp?nm(cp.id):''} ist dran · Frage ${Math.min(per,round)} von ${per} · Durchgang ${F.pass}</div>${typedBox()}`;
   acts=F.awaitNext?`<button class="btn pri" data-act="finNext">Weiter ▶<kbd>N</kbd></button>`:`<button class="btn ok" data-act="finAnswer" data-v="1">✓ Richtig<kbd>R</kbd></button><button class="btn bad" data-act="finAnswer" data-v="0">✗ Falsch<kbd>F</kbd></button><button class="btn" data-act="finRedraw">🔀 Andere Frage ziehen</button>`}
  else if(F.phase==='tiebreak'){head=`<div class="wbanner">Gleichstand! Stechen: ${F.tied.map(nm).join(' vs. ')}</div>`}
  else if(F.phase==='tbreveal'){head=`<div class="wbanner">Am weitesten daneben: ${F.loser.map(nm).join(', ')}${F.loser.length>1?' (wieder gleich, noch ein Stechen)':''}</div>`;acts=`<button class="btn pri" data-act="finNext">Weiter ▶<kbd>N</kbd></button>`}
@@ -802,7 +805,7 @@ function runPlay(){document.body.className='play';document.title='Quizshow – B
  let lastFx;addEventListener('pointerdown',()=>{ac();if(pst)syncAudio(pst)});
  function applyStage(m){if(m.ts)clockOff=Math.round(now()-m.ts);pst=m.s;pshow=m.show;skeleton();const bg=pst.settings.bg;$('#pbg').className='bg-'+(bg==='transparent'||bg==='green'||!bg?'neon':bg);if(pst.fx&&pst.fx.id!==lastFx){if(lastFx!==undefined&&PSOUND)playSfx(pst.fx.n);lastFx=pst.fx.id}else if(lastFx===undefined)lastFx=pst.fx?pst.fx.id:null;syncAudio(pst);preloadAudio(pst,pshow);const view=$('#view');const {key,html}=overlayMarkup(pst,pshow,prevKey);prevKey=key;view.innerHTML=html;liveTick(view,pst,pshow)}
  (function loop(){const v=$('#view');if(pst&&v)liveTick(v,pst,pshow);requestAnimationFrame(loop)})();
- function draw(){if(!pv)return;skeleton();const og=$('#gv'),keep=og&&document.activeElement===og?og.value:null;const b=pv.buzz,q=pv.q;let cls='',lbl='';
+ function draw(){if(!pv)return;skeleton();const og=$('#gv'),keep=og&&document.activeElement===og?og.value:null;const oa=$('#av'),keepA=oa?oa.value:null,focA=oa&&document.activeElement===oa;const b=pv.buzz,q=pv.q;let cls='',lbl='';
   if(pv.me.out){cls='other';lbl='Du bist raus 😢'}else if(pv.fin&&pv.fin.phase==='play'){cls=pv.fin.turn?'me':'other';lbl=pv.fin.turn?'Du bist dran!<br><small style="font-size:20px">Antworte im Discord</small>':esc(pv.fin.cur)+'<br>ist dran'}else if(b.me){cls='me';lbl='Du bist dran!'}else if(b.winner){cls='other';lbl=esc(b.winner)+'<br>war schneller'}else if(b.locked){cls='other';lbl='Für diese Frage gesperrt'}else if(b.open){cls='open';lbl='BUZZ!'}else{cls='';lbl='Warte…'}
   if(pressed&&!b.me&&!b.winner)lbl='…';
   const est=q&&q.type==='estimate';
@@ -810,8 +813,10 @@ function runPlay(){document.body.className='play';document.title='Quizshow – B
    <div class="card pq">${q?`<div class="cat">${esc(q.cat)}${q.points&&!pv.fin?' · '+q.points+' Punkte':''}${q.label?' · '+esc(q.label):''}</div><div class="tx">${esc(q.text)}</div>${pv.answer?`<div class="an">Lösung: ${esc(pv.answer)}</div>`:''}`:`<div class="cat">${esc(pv.round)}</div><div class="tx">${pv.screen==='board'?'Das Board wird gezeigt – gleich kommt die nächste Frage.':pv.screen==='podium'?'Siegerehrung! 🏆':'Gleich geht\'s los…'}</div>`}</div>
    ${est?`<div class="card"><label class="hint">Deine Schätzung ${q.unit?'('+esc(q.unit)+')':''}</label><div class="row" style="flex-wrap:nowrap"><input type="text" inputmode="decimal" id="gv" style="font-size:26px" value="${pv.myGuess!=null?esc(pv.myGuess):''}" ${pv.guessOpen?'':'disabled'}><button class="btn gold" id="gs" ${pv.guessOpen?'':'disabled'}>Senden</button></div><p class="conn">${pv.myGuess!=null?'Gesendet: '+fmtNum(pv.myGuess):pv.guessOpen?'Tippe deine Zahl ein':'Schätzen ist geschlossen'}</p></div>`
    :`<div class="buzzer ${cls}" id="bz">${lbl}</div><p class="conn">Tippen oder Leertaste drücken</p>`}
+   ${pv.canType?`<div class="card"><label class="hint">Nicht im Discord? Schreib deine Antwort:</label><div class="row" style="flex-wrap:nowrap"><input type="text" id="av" maxlength="200" style="font-size:20px" placeholder="Deine Antwort"><button class="btn gold" id="as">Senden</button></div><p class="conn">${pv.typed!=null?'Gesendet: „'+esc(pv.typed)+'“':'Enter drückt Senden'}</p></div>`:''}
    <div class="card pscores">${pv.players.map((x,i)=>`<div><span>${i+1}. ${esc(x.avatar)} ${esc(x.name)}</span><b>${fmtNum(x.score)}</b></div>`).join('')}</div><p class="conn" id="pst">${esc(status)}</p>`;
   const bz=$('#bz');if(bz)bz.addEventListener('pointerdown',e=>{e.preventDefault();buzz()});
+  const av=$('#av');if(av){if(keepA!=null)av.value=keepA;if(focA||(pv.canType&&pv.typed==null&&keepA==null))av.focus();const send=()=>{const v=av.value.trim();if(v&&conn&&conn.open)conn.send({t:'answer',v})};$('#as').onclick=send;av.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();send()}}}
   if(keep!=null){const g=$('#gv');if(g&&!g.disabled){g.value=keep;g.focus()}}
   const gs=$('#gs');if(gs)gs.onclick=()=>{const v=$('#gv').value.trim();if(v&&conn&&conn.open){conn.send({t:'guess',v})}}}
  function buzz(){if(!pv||!conn||!conn.open)return;if(pv.buzz.open&&!pv.buzz.locked&&!pv.me.out){pressed=true;if(navigator.vibrate)navigator.vibrate(60)}conn.send({t:'buzz'});const bz=$('#bz');if(bz&&pressed)bz.textContent='…'}
