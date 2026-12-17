@@ -14,19 +14,19 @@ window.QUIZ = {
           { points: 400, type: "text", q: "Wie heißt der Spielmodus, in dem man bei einem Tod komplett von vorne beginnen muss?", a: "Permadeath / Hardcore" },
           { points: 500, type: "text", q: "Aus welchem Land stammt das Spiel Tetris?", a: "Sowjetunion (heute Russland)" }
         ]},
-        { name: "Pixelbilder", questions: [
-          { points: 100, type: "pixel", q: "Was ist das?", a: "Ein Haus", media: "media/haus.png", duration: 20 },
-          { points: 200, type: "pixel", q: "Was ist das?", a: "Eine Wassermelone", media: "media/melone.png", duration: 20 },
-          { points: 300, type: "pixel", q: "Was ist das?", a: "Ein Kaktus", media: "media/kaktus.png", duration: 25 },
-          { points: 400, type: "pixel", q: "Was ist das?", a: "Ein Leuchtturm", media: "media/leuchtturm.png", duration: 25 },
-          { points: 500, type: "pixel", q: "Was ist das?", a: "Eine Rakete", media: "media/rakete.png", duration: 30 }
+        { name: "Filme & Serien", questions: [
+          { points: 100, type: "text", q: "Wie heißt die Zauberschule, die Harry Potter besucht?", a: "Hogwarts" },
+          { points: 200, type: "text", q: "Wie heißt der Hobbit, der in „Der Herr der Ringe“ den Ring zum Schicksalsberg bringt?", a: "Frodo Beutlin" },
+          { points: 300, type: "text", q: "In welcher Stadt leben die Simpsons?", a: "Springfield" },
+          { points: 400, type: "text", q: "Wie heißt die Kleinstadt in Indiana, in der „Stranger Things“ spielt?", a: "Hawkins" },
+          { points: 500, type: "text", q: "Welcher Film hat als erster nicht-englischsprachiger Film den Oscar als „Bester Film“ gewonnen?", a: "Parasite (2020)" }
         ]},
         { name: "Musik", questions: [
-          { points: 100, type: "audio", q: "Welches Lied ist das?", a: "Alle meine Entchen", media: "media/entchen.wav", start: 0 },
-          { points: 200, type: "audio", q: "Welches Lied ist das?", a: "Bruder Jakob", media: "media/jakob.wav", start: 0 },
-          { points: 300, type: "audio", q: "Welches Stück ist das?", a: "Ode an die Freude (Beethoven)", media: "media/ode.wav", start: 0 },
-          { points: 400, type: "audio", q: "Welches Stück ist das?", a: "Für Elise (Beethoven)", media: "media/elise.wav", start: 0 },
-          { points: 500, type: "text", q: "Wie viele Saiten hat eine normale Gitarre?", a: "Sechs" }
+          { points: 100, type: "text", q: "Wer singt „Shape of You“?", a: "Ed Sheeran" },
+          { points: 200, type: "text", q: "Von welcher Band stammt „Bohemian Rhapsody“?", a: "Queen" },
+          { points: 300, type: "text", q: "Welcher Deutschrapper landete 2015 mit „Astronaut“ (mit Andreas Bourani) einen Riesenhit?", a: "Sido" },
+          { points: 400, type: "text", q: "Welcher Rapper hat die meisten Nummer-1-Hits in den deutschen Single-Charts und hat dabei sogar die Beatles überholt?", a: "Capital Bra" },
+          { points: 500, type: "text", q: "Welche Sängerin heißt mit bürgerlichem Namen Stefani Germanotta?", a: "Lady Gaga" }
         ]},
         { name: "Allgemein-wissen", questions: [
           { points: 100, type: "text", q: "Wie viele Kontinente gibt es?", a: "Sieben" },
@@ -41,6 +41,46 @@ window.QUIZ = {
           { points: 300, type: "text", q: "Wie viele Zeitzonen hat Frankreich (inkl. Überseegebiete)?", a: "Zwölf" },
           { points: 400, type: "text", q: "Welches Tier schläft im Stehen und hat keine Gallenblase?", a: "Das Pferd" },
           { points: 500, type: "text", q: "Wie lange dauert ein Tag auf der Venus ungefähr (in Erdtagen)?", a: "Etwa 243 Tage" }
+        ]}
+      ]
+    },
+    {
+      type: "board", name: "Doppel-Board",
+      categories: [
+        { name: "Anime", questions: [
+          { points: 200, type: "text", q: "Wie heißt der Ninja mit dem Fuchsgeist in sich, der unbedingt Hokage werden will?", a: "Naruto Uzumaki" },
+          { points: 400, type: "text", q: "Wie heißt der Pirat mit dem Strohhut, der König der Piraten werden will?", a: "Monkey D. Ruffy (Luffy)" },
+          { points: 600, type: "text", q: "Wie heißt das Notizbuch, mit dem Light Yagami Menschen tötet, indem er ihre Namen hineinschreibt?", a: "Death Note" },
+          { points: 800, type: "text", q: "Welches japanische Studio hat „Chihiros Reise ins Zauberland“ gemacht?", a: "Studio Ghibli" },
+          { points: 1000, type: "text", q: "Wie lautet Gokus Saiyajin-Name in Dragon Ball?", a: "Kakarott" }
+        ]},
+        { name: "Sport", questions: [
+          { points: 200, type: "text", q: "Wie viele Spieler einer Fußballmannschaft stehen gleichzeitig auf dem Platz?", a: "Elf" },
+          { points: 400, type: "text", q: "In welcher Sportart gibt es einen „Slam Dunk“?", a: "Basketball" },
+          { points: 600, type: "text", q: "Wie oft wurde die deutsche Männer-Nationalmannschaft Fußball-Weltmeister?", a: "Viermal (1954, 1974, 1990, 2014)" },
+          { points: 800, type: "text", q: "Wie lang ist ein Marathon?", a: "42,195 km" },
+          { points: 1000, type: "text", q: "Welches Land hat insgesamt die meisten Medaillen bei Olympischen Winterspielen gewonnen?", a: "Norwegen" }
+        ]},
+        { name: "Essen & Trinken", questions: [
+          { points: 200, type: "text", q: "Aus welchem Land stammt Sushi?", a: "Japan" },
+          { points: 400, type: "text", q: "Welche Frucht ist die Hauptzutat von Guacamole?", a: "Avocado" },
+          { points: 600, type: "text", q: "Aus welcher Milch wird der original italienische „Mozzarella di Bufala“ gemacht?", a: "Büffelmilch" },
+          { points: 800, type: "text", q: "Welches Gewürz gilt als das teuerste der Welt?", a: "Safran" },
+          { points: 1000, type: "text", q: "In welcher Stadt wurde der Döner im Brot, wie wir ihn kennen, der bekanntesten Geschichte nach erfunden?", a: "Berlin" }
+        ]},
+        { name: "Flaggen", questions: [
+          { points: 200, type: "image", q: "Zu welchem Land gehört diese Flagge?", a: "Japan", media: "media/flagge-japan.png" },
+          { points: 400, type: "image", q: "Zu welchem Land gehört diese Flagge?", a: "Schweden", media: "media/flagge-schweden.png" },
+          { points: 600, type: "image", q: "Zu welchem Land gehört diese Flagge?", a: "Griechenland", media: "media/flagge-griechenland.png" },
+          { points: 800, type: "image", q: "Zu welchem Land gehört diese Flagge?", a: "Kolumbien", media: "media/flagge-kolumbien.png" },
+          { points: 1000, type: "image", q: "Zu welchem Land gehört diese Flagge?", a: "Bangladesch", media: "media/flagge-bangladesch.png" }
+        ]},
+        { name: "Internet & Memes", questions: [
+          { points: 200, type: "text", q: "Wofür steht „LOL“?", a: "Laughing out loud" },
+          { points: 400, type: "text", q: "Zu welchem Konzern gehört Instagram?", a: "Meta (früher Facebook)" },
+          { points: 600, type: "text", q: "Wie heißt Twitter seit 2023?", a: "X" },
+          { points: 800, type: "text", q: "Wie heißt das allererste Video, das 2005 auf YouTube hochgeladen wurde?", a: "„Me at the zoo“" },
+          { points: 1000, type: "text", q: "In welchem Jahr ist Twitch gestartet?", a: "2011" }
         ]}
       ]
     },
