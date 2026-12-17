@@ -152,6 +152,8 @@ body.overlay.bg-green{background:#00b140}
 .qcap{text-align:center;font-size:40px;font-weight:800;margin-top:14px}
 .answer{margin-top:16px;align-self:center;background:linear-gradient(180deg,#ffe27a,#f0a000);color:#2a1200;font-weight:900;font-size:50px;padding:14px 46px;border-radius:18px;box-shadow:0 0 40px #ffb000;animation:pop .45s cubic-bezier(.2,1.6,.4,1)}
 .answer small{display:block;font-size:20px;text-transform:uppercase;letter-spacing:.15em;opacity:.7}
+@keyframes popc{from{transform:translate(-50%,-50%) scale(.3);opacity:0}to{transform:translate(-50%,-50%) scale(1);opacity:1}}
+.still{animation:none!important}
 @keyframes pop{from{transform:scale(.3);opacity:0}to{transform:scale(1);opacity:1}}
 .enter{animation:pop .5s cubic-bezier(.2,1.4,.4,1)}
 .tring{position:relative;width:200px;height:200px}
@@ -173,7 +175,7 @@ body.overlay.bg-green{background:#00b140}
 .mbar .tr{flex:1;height:10px;border-radius:5px;background:#3a2a6a;position:relative;overflow:hidden}
 .mbar .tr b{position:absolute;left:0;top:0;bottom:0;background:linear-gradient(90deg,#8b3dff,#ff3fd2)}
 /* buzz banner */
-.buzzban{position:absolute;left:50%;top:46%;transform:translate(-50%,-50%);display:flex;align-items:center;gap:26px;padding:26px 60px;border-radius:30px;background:linear-gradient(90deg,rgba(80,20,160,.96),rgba(200,40,170,.96));border:5px solid var(--gold);box-shadow:0 0 80px var(--gold);font-size:76px;font-weight:900;z-index:5;animation:pop .4s cubic-bezier(.2,1.6,.4,1);white-space:nowrap}
+.buzzban{position:absolute;left:50%;top:46%;transform:translate(-50%,-50%);display:flex;align-items:center;gap:26px;padding:26px 60px;border-radius:30px;background:linear-gradient(90deg,rgba(80,20,160,.96),rgba(200,40,170,.96));border:5px solid var(--gold);box-shadow:0 0 80px var(--gold);font-size:76px;font-weight:900;z-index:5;animation:popc .4s cubic-bezier(.2,1.6,.4,1);white-space:nowrap}
 .buzzban .av{font-size:110px}
 .buzzban.small{top:auto;bottom:24px;transform:translateX(-50%);font-size:40px;padding:12px 34px;animation:none}
 .buzzban.small .av{font-size:54px}
@@ -190,6 +192,9 @@ body.overlay.bg-green{background:#00b140}
 .pc .av{width:84px;height:84px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:54px;background:#0006;border:3px solid var(--c)}
 .pc .nm{font-size:30px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:190px}
 .pc .sc{font-family:Impact,"Arial Black",sans-serif;font-size:48px;color:var(--gold);line-height:1}
+.bcdw{position:absolute;right:50px;top:30px;width:190px;height:190px;border-radius:50%;background:radial-gradient(circle at 40% 35%,#ffe27a,#f0a500);border:6px solid #fff;box-shadow:0 0 60px var(--gold);color:#2a1200;display:flex;flex-direction:column;align-items:center;justify-content:center;z-index:6;animation:pop .3s}.bcdw small{font-size:22px;font-weight:800}.bcdw b{font-size:96px;line-height:1;font-weight:900}
+.pc.pick{border-color:#3fe0ff;box-shadow:0 0 40px #3fe0ff;transform:translateY(-10px)}.pc.pick::before{content:"WÄHLT";position:absolute;top:-26px;left:50%;transform:translateX(-50%);background:#3fe0ff;color:#002a33;font-weight:900;padding:2px 16px;border-radius:12px;font-size:24px}
+.plist .p.pick{outline:2px solid #3fe0ff;background:#0d2a40}
 .pc.win{transform:translateY(-16px) scale(1.08);border-color:var(--gold);box-shadow:0 0 50px var(--gold)}
 .pc.win::before{content:"BUZZ!";position:absolute;top:-26px;left:50%;transform:translateX(-50%);background:var(--gold);color:#2a1200;font-weight:900;padding:2px 16px;border-radius:12px;font-size:24px}
 .pc.turn{transform:translateY(-16px) scale(1.08);border-color:var(--gold);box-shadow:0 0 50px var(--gold)}
@@ -262,6 +267,7 @@ body.play{background:radial-gradient(ellipse at 50% 0%,#4a1aa0,#12052e 60%);min-
 .pq .tx{font-size:21px;font-weight:700;margin-top:6px}
 .pq .an{margin-top:10px;color:var(--gold);font-weight:800}
 .buzzer{width:min(78vw,340px);height:min(78vw,340px);border-radius:50%;margin:8px auto;border:10px solid #333;background:radial-gradient(circle at 40% 35%,#777,#333);color:#bbb;font-size:40px;font-weight:900;display:flex;align-items:center;justify-content:center;text-align:center;cursor:pointer;user-select:none;-webkit-user-select:none;touch-action:manipulation;transition:transform .05s}
+.buzzer.cd{border-color:var(--gold);color:#ffe27a;box-shadow:0 0 30px #f0a50088}
 .buzzer.open{background:radial-gradient(circle at 40% 35%,#ff7a8a,#e0002a 60%,#8a0018);border-color:#ffd0d8;color:#fff;box-shadow:0 0 50px #ff2050;animation:pulse 1s infinite}
 .buzzer.me{background:radial-gradient(circle at 40% 35%,#fff2b0,#ffb000 60%,#a06000);border-color:#fff;color:#2a1200;box-shadow:0 0 60px #ffb000}
 .buzzer.other{background:radial-gradient(circle at 40% 35%,#6a5a9a,#2a1f50);color:#ddd;font-size:28px}
@@ -291,7 +297,7 @@ const clone=o=>JSON.parse(JSON.stringify(o));
 const now=()=>Date.now();
 const AVATARS=['🦊','🐼','🐸','🐱','🐶','🦁','🐯','🐵','🐧','🦉','🐙','🦄','🐲','👾','🤖','👻','🎃','🍕','🌵','⭐','🐻','🐨','🦈','🐝'];
 const COLORS=['#ff4fd8','#2de2ff','#ffd23f','#7cff6b','#ff7a3d','#a78bff','#ff4f6d','#3dffc5','#4f9dff','#ffa8e0'];
-const DEFAULT_SETTINGS={bg:'neon',audioIn:'mod',qTime:0,aTime:0,pixelTime:25,minus:true,autoOpen:false,cam:true,modName:'Moderator',modImg:'',modAv:'',playerCams:false,showBar:true,roomCode:'',peerHost:'',publicUrl:''};
+const DEFAULT_SETTINGS={bg:'neon',audioIn:'mod',qTime:0,aTime:0,pixelTime:25,minus:true,minusMode:'half',autoOpen:false,buzzDelay:3,cam:true,modName:'Moderator',modImg:'',modAv:'',playerCams:false,showBar:true,roomCode:'',peerHost:'',publicUrl:''};
 const FALLBACK_SHOW={title:'Quizshow',subtitle:'Gleich geht\'s los!',rounds:[{type:'board',name:'Fragen-Board',categories:[{name:'Kategorie 1',questions:[{points:100,type:'text',q:'Beispielfrage?',a:'Antwort'}]}]}]};
 const RTYPES={board:'Fragen-Board',pixel:'Pixelquiz',music:'Musikquiz',estimate:'Schätzfragen',final:'Finale (Last One Standing)',list:'Fragenrunde'};
 const QTYPES={text:'Text',image:'Bild',pixel:'Pixelbild',audio:'Musik'};
@@ -332,7 +338,7 @@ function freshState(){return{screen:'title',round:0,cell:null,item:0,used:{},rev
  timer:{dur:30,left:30,running:false,endsAt:0,show:false},pixel:{running:false,startedAt:0,elapsed:0,dur:25},audio:{playing:false,pos:0},
  guesses:{},guessOpen:false,fin:freshFin(),fx:null,settings:{...DEFAULT_SETTINGS}}}
 let S=freshState();
-if(MODE==='mod'){try{const s=JSON.parse(localStorage.getItem('qs.state')||'null');if(s){S={...freshState(),...s,settings:{...DEFAULT_SETTINGS,...(s.settings||{})}};S.players.forEach(p=>p.online=false);S.audio={playing:false,pos:0};S.fx=null;S.pixel.running=false;if(S.timer.running){S.timer.running=false}}}catch(e){}}
+if(MODE==='mod'){try{const s=JSON.parse(localStorage.getItem('qs.state')||'null');if(s){S={...freshState(),...s,settings:{...DEFAULT_SETTINGS,...(s.settings||{})}};S.players.forEach(p=>p.online=false);S.audio={playing:false,pos:0};S.fx=null;S.buzzAt=0;S.pixel.running=false;if(S.timer.running){S.timer.running=false}}}catch(e){}}
 let clockOff=0;const hnow=()=>now()-clockOff;
 const player=id=>S.players.find(p=>p.id===id);
 function curQ(st=S,show=SHOW){const r=show.rounds[st.round];if(!r)return null;
@@ -375,6 +381,8 @@ function drawConf(cv){if(!cv||!conf.length)return;const c=cv.getContext('2d');c.
 /* ====================================================================
    OVERLAY  (Zuschaueransicht für OBS)
    ==================================================================== */
+let LAST_BAN='',LAST_BCD=0,SEEN={k:'',s:new Set()};
+function calmAnims(root,key){if(SEEN.k!==key)SEEN={k:key,s:new Set()};root.querySelectorAll('.answer,.est .r,.lc,.rk,.pod,.grid .t.sel').forEach(e=>{const id=e.className+'|'+e.textContent.slice(0,80);if(SEEN.s.has(id))e.classList.add('still');else SEEN.s.add(id)})}
 function overlayMarkup(st,show,prevKey){const s=st.settings;const q=curQ(st,show);const r=show.rounds[st.round];
  const key=[st.screen,st.round,st.cell&&st.cell.c,st.cell&&st.cell.q,st.item].join('|');const enter=key!==prevKey?' enter':'';
  const mini=`<div class="mini"><div class="crown">♛</div><div class="logo3d">${esc(show.title||'Quizshow')}</div></div>`;
@@ -401,10 +409,11 @@ function overlayMarkup(st,show,prevKey){const s=st.settings;const q=curQ(st,show
  const fin=r&&r.type==='final';
  const F=st.fin||freshFin(),per=+F.perPlayer||5;
  const bar=showBar?`<div class="bar">${st.players.map(p=>{const fh=p.fh||[],err=fh.filter(x=>!x).length;
-   return `<div class="pc ${st.buzz.winner===p.id?'win':''} ${fin&&F.phase==='play'&&F.cur===p.id?'turn':''} ${fin&&(F.tied||[]).includes(p.id)&&/tiebreak|tbreveal/.test(F.phase)?'turn tie':''} ${st.buzz.locked.includes(p.id)?'locked':''} ${fin&&p.out?'out':''}" style="--c:${p.color}">${s.playerCams?'<div class="slot"></div>':''}<div class="av">${esc(p.avatar)}</div><div><div class="nm">${esc(p.name)}</div>${fin?(p.out?'<div class="lives" style="font-size:22px;font-weight:800;color:#ff8090">RAUS</div>':`<div class="lives">${Array.from({length:per},(_,i)=>`<span class="${fh[i]===true?'y':fh[i]===false?'n':''}">${fh[i]===true?'✓':fh[i]===false?'✗':''}</span>`).join('')}</div><div style="font-size:18px;color:#c9bdf2;font-weight:700">Fehler: ${err}</div>`):`<div class="sc">${fmtNum(p.score)}</div>`}</div></div>`}).join('')}</div>`:'';
- const ban=winner&&st.screen==='question'&&!st.reveal?`<div class="buzzban"><span class="av">${esc(winner.avatar)}</span>${esc(winner.name)}${st.reveal?'':' buzzert!'}</div>`:'';
+   return `<div class="pc ${st.buzz.winner===p.id?'win':''} ${st.screen==='board'&&r&&r.type==='board'&&pickerId(st)===p.id?'pick':''} ${fin&&F.phase==='play'&&F.cur===p.id?'turn':''} ${fin&&(F.tied||[]).includes(p.id)&&/tiebreak|tbreveal/.test(F.phase)?'turn tie':''} ${st.buzz.locked.includes(p.id)?'locked':''} ${fin&&p.out?'out':''}" style="--c:${p.color}">${s.playerCams?'<div class="slot"></div>':''}<div class="av">${esc(p.avatar)}</div><div><div class="nm">${esc(p.name)}</div>${fin?(p.out?'<div class="lives" style="font-size:22px;font-weight:800;color:#ff8090">RAUS</div>':`<div class="lives">${Array.from({length:per},(_,i)=>`<span class="${fh[i]===true?'y':fh[i]===false?'n':''}">${fh[i]===true?'✓':fh[i]===false?'✗':''}</span>`).join('')}</div><div style="font-size:18px;color:#c9bdf2;font-weight:700">Fehler: ${err}</div>`):`<div class="sc">${fmtNum(p.score)}</div>`}</div></div>`}).join('')}</div>`:'';
+ const bcdId=st.screen==='question'&&st.buzzAt&&!st.buzz.open&&!st.buzz.winner&&!st.reveal?st.buzzAt:0;const bcdStill=bcdId&&bcdId===LAST_BCD;LAST_BCD=bcdId;const bcd=bcdId?`<div class="bcdw ${bcdStill?'still':''}"><small>Buzzer frei in</small><b data-live="bcd" data-at="${st.buzzAt}">${Math.max(0,Math.ceil((st.buzzAt-hnow())/1000))}</b></div>`:'';
+ const banId=winner&&st.screen==='question'&&!st.reveal?winner.id+'|'+key:'';const banStill=banId&&banId===LAST_BAN;LAST_BAN=banId;const ban=banId?`<div class="buzzban ${banStill?'still':''}"><span class="av">${esc(winner.avatar)}</span>${esc(winner.name)}${st.reveal?'':' buzzert!'}</div>`:'';
  const cls=[s.cam&&st.screen!=='title'?'cam':'',showBar?'':'nobar',showBar&&s.playerCams?'pcams':''].join(' ');
- return {key,html:`<div class="${cls}" style="position:absolute;inset:0">${st.screen!=='title'?(s.cam?mini:''):''}${cam}<div class="main">${main}</div>${bar}${ban}</div>`}}
+ return {key,html:`<div class="${cls}" style="position:absolute;inset:0">${st.screen!=='title'?(s.cam?mini:''):''}${cam}<div class="main">${main}</div>${bar}${ban}${bcd}</div>`}}
 
 function timerMarkup(st){if(!st.timer.show)return '';return `<div class="tring" data-live="tring"><svg viewBox="0 0 200 200"><circle cx="100" cy="100" r="88" fill="rgba(0,0,0,.5)" stroke="#3a2a6a" stroke-width="14"/><circle class="arc" cx="100" cy="100" r="88" fill="none" stroke="#ffc83d" stroke-width="14" stroke-linecap="round" stroke-dasharray="553" stroke-dashoffset="0"/></svg><div class="n">0</div></div>`}
 function fitSize(t,big=78){const n=String(t||'').length;return n<40?big:n<80?big*.8:n<140?big*.64:big*.52}
@@ -432,6 +441,7 @@ function questionMarkup(st,show,q,r,enter){
 
 /* Live-Elemente (Timer, Pixel, Musikfortschritt), jedes Frame */
 function liveTick(root,st,show){const t=hnow();
+ $$('[data-live=bcd]',root).forEach(e=>{const l=Math.max(0,Math.ceil((+e.dataset.at-t)/1000));if(e.textContent!==String(l))e.textContent=l});
  const tr=$('[data-live=tring]',root);if(tr){const T=st.timer,left=timerLeft(st,t),frac=T.dur?left/T.dur:0;tr.querySelector('.n').textContent=Math.ceil(left);tr.querySelector('.arc').setAttribute('stroke-dashoffset',String(553*(1-frac)));tr.classList.toggle('low',left<=5&&left>0)}
  $$('[data-live=tbig]',root).forEach(e=>e.textContent=fmtT(Math.ceil(timerLeft(st,t))));
  $$('[data-live=pixel]',root).forEach(cv=>drawPixel(cv,cv.dataset.src,pixelProg(st,t)));
@@ -445,7 +455,7 @@ function runOverlay(){document.body.className='overlay';document.title='Quizshow
  let st=null,show=null,prevKey='',lastFx=undefined,gotAny=false;
  function apply(m){if(!m||m.t!=='state')return;if(m.ts)clockOff=Math.round(now()-m.ts);st=m.s;show=m.show;
   document.body.className='overlay bg-'+(st.settings.bg||'neon');
-  const {key,html}=overlayMarkup(st,show,prevKey);prevKey=key;view.innerHTML=html;
+  const {key,html}=overlayMarkup(st,show,prevKey);prevKey=key;if(html!==view._h){view._h=html;view.innerHTML=html;calmAnims(view,key)}
   if(st.fx&&st.fx.id!==lastFx){if(lastFx!==undefined&&!PREVIEW){if(isAudioWin(st))playSfx(st.fx.n);fxAnim(st.fx.n)}lastFx=st.fx.id}else if(lastFx===undefined)lastFx=st.fx?st.fx.id:null;
   if(st.screen==='podium'&&!view.dataset.pod){view.dataset.pod=1;if(gotAny&&!PREVIEW)setTimeout(()=>confetti(cc),1500)}if(st.screen!=='podium')delete view.dataset.pod;
   syncAudio(st);preloadAudio(st,show);liveTick(view,st,show);gotAny=true}
@@ -465,6 +475,8 @@ let TAB='ctl',peer=null,conns=[],peerStatus='aus',popups=[],pendingRender=false,
 function save(){clearTimeout(saveT);saveT=setTimeout(()=>{try{localStorage.setItem('qs.state',JSON.stringify({...S,fx:null}))}catch(e){}},150)}
 function saveShow(){try{localStorage.setItem('qs.show',JSON.stringify(SHOW));localStorage.setItem('qs.showBase',JSON.stringify(window.QUIZ||FALLBACK_SHOW))}catch(e){toast('Speichern fehlgeschlagen: '+e.message)}}
 function stateMsg(){return{t:'state',s:S,show:SHOW,ts:now()}}
+function pickList(st=S){return st.players.filter(p=>!p.out)}
+function pickerId(st=S){const l=pickList(st);if(!l.length)return null;const i=((+st.pick||0)%l.length+l.length)%l.length;return l[i].id}
 function qkey(){return[S.round,S.screen,S.cell&&S.cell.c,S.cell&&S.cell.q,S.item,S.fin&&S.fin.phase,S.fin&&S.fin.turn,S.buzz.winner].join('|')}
 function canType(pid){const r=SHOW.rounds[S.round];if(S.screen!=='question'||S.reveal)return false;if(r&&r.type==='final')return S.fin.phase==='play'&&!S.fin.awaitNext&&S.fin.cur===pid;return S.buzz.winner===pid}
 function typedBox(){const t=S.typed;if(!t||t.k!==qkey())return'';const p=player(t.pid);return `<div class="wbanner" style="border-color:var(--cyan,#3ff);background:#0d2440">✍️ ${p?esc(p.name):''} schreibt: <span style="color:#fff;font-size:24px">„${esc(t.v)}“</span></div>`}
@@ -491,7 +503,10 @@ function prepQuestion(){const q=curQ();S.buzz={open:false,winner:null,locked:[]}
  S.pixel={running:false,startedAt:0,elapsed:0,dur:+(q&&q.duration)||+S.settings.pixelTime||25};
  const qt=+S.settings.qTime||0;S.timer={dur:qt||30,left:qt||30,running:false,endsAt:0,show:qt>0};
  S.guesses={};S.guessOpen=q&&q.type==='estimate';
- if(q&&S.settings.autoOpen&&q.type!=='estimate')A.buzzOpen(true)}
+ S.buzzAt=0;clearTimeout(buzzT);const rr=SHOW.rounds[S.round],dl=+S.settings.buzzDelay||0;
+ if(q&&dl>0&&q.type!=='estimate'&&q.type!=='audio'&&rr&&rr.type!=='final'){S.buzzAt=now()+dl*1000;const ck=()=>[S.round,S.cell&&S.cell.c,S.cell&&S.cell.q,S.item].join('|'),k=ck();buzzT=setTimeout(()=>{if(S.buzzAt&&ck()===k&&S.screen==='question'&&!S.buzz.open&&!S.reveal){A.buzzOpen()}},dl*1000)}
+ else if(q&&S.settings.autoOpen&&q.type!=='estimate')A.buzzOpen(true)}
+let buzzT=null;
 
 function finDraw(r){const F=S.fin;const n=(r.items||[]).length;if(!n){S.item=0;return}let free=[...Array(n).keys()].filter(i=>!F.asked.includes(i));if(!free.length){F.asked=[];free=[...Array(n).keys()]}const i=free[Math.floor(Math.random()*free.length)];F.asked.push(i);S.item=i}
 function finStartPass(r){const F=S.fin;const act=S.players.filter(p=>!p.out);act.forEach(p=>{p.fh=[]});F.order=act.map(p=>p.id);F.turn=0;F.cur=F.order[0]||null;F.phase='play';F.out=null;F.tied=[];F.loser=null;F.awaitNext=false;S.guesses={};S.guessOpen=false;S.reveal=false;S.buzz={open:false,winner:null,locked:[]};finDraw(r);S.screen='question'}
@@ -502,20 +517,20 @@ function finEliminate(id){const F=S.fin;finSnap();const p=player(id);if(p)p.out=
 const A={
  screen(sc){if(sc!=='question')stopAudio();if(sc==='board'&&S.cell){markUsed();S.cell=null}S.screen=sc;if(sc==='podium')emit('fanfare');update()},
  round(i){stopAudio();pausePixel();S.round=i;S.cell=null;S.item=0;S.reveal=false;S.buzz={open:false,winner:null,locked:[]};S.fin=freshFin();S.players.forEach(p=>{p.fh=[];p.out=false});S.guesses={};S.guessOpen=false;S.screen='intro';update()},
- openCell(c,q){if(S.cell)markUsed();S.cell={c,q};S.reveal=false;prepQuestion();S.screen='question';update()},
+ openCell(c,q){if(S.cell)markUsed();if(!S.cell||S.cell.c!==c||S.cell.q!==q){S.pickedBy=pickerId();S.pick=(+S.pick||0)+1}S.cell={c,q};S.reveal=false;prepQuestion();S.screen='question';update()},
  openItem(i){S.item=i;S.reveal=false;prepQuestion();S.screen='question';update()},
  start(){const r=SHOW.rounds[S.round];if(!r)return;if(r.type==='final'){if(!S.fin||S.fin.phase==='idle')return A.finStart();S.screen='question';return update()}if(r.type==='board'){A.screen('board')}else A.openItem(S.screen==='question'?S.item:0)},
  next(){const r=SHOW.rounds[S.round];if(!r)return;if(r.type==='final')return A.finNext();if(r.type==='board')return A.toBoard();if(S.item<(r.items||[]).length-1)A.openItem(S.item+1);else{stopAudio();S.screen='scores';update()}},
  prev(){const r=SHOW.rounds[S.round];if(r&&r.type!=='board'&&S.item>0)A.openItem(S.item-1)},
- toBoard(){markUsed();stopAudio();pausePixel();pauseTimer();S.cell=null;S.reveal=false;S.buzz={open:false,winner:null,locked:[]};S.screen='board';update()},
- reveal(){S.reveal=!S.reveal;if(S.reveal){pausePixel();S.buzz.open=false;S.guessOpen=false;pauseTimer();emit('reveal')}update()},
- buzzOpen(silent){S.buzz.open=true;S.buzz.winner=null;const q=curQ();if(q&&q.type==='pixel')startPixel();if(S.timer.show)resumeTimer();if(!silent){emit('open');update()}},
- buzzClose(){S.buzz.open=false;pausePixel();pauseTimer();update()},
+ toBoard(){S.buzzAt=0;markUsed();stopAudio();pausePixel();pauseTimer();S.cell=null;S.reveal=false;S.buzz={open:false,winner:null,locked:[]};S.screen='board';update()},
+ reveal(){S.buzzAt=0;S.reveal=!S.reveal;if(S.reveal){pausePixel();S.buzz.open=false;S.guessOpen=false;pauseTimer();emit('reveal')}update()},
+ buzzOpen(silent){S.buzzAt=0;S.buzz.open=true;S.buzz.winner=null;const q=curQ();if(q&&q.type==='pixel')startPixel();if(S.timer.show)resumeTimer();if(!silent){emit('open');update()}},
+ buzzClose(){S.buzzAt=0;S.buzz.open=false;pausePixel();pauseTimer();update()},
  buzzToggle(){if(S.screen!=='question')return;S.buzz.open?A.buzzClose():A.buzzOpen()},
  buzz(pid){if(!S.buzz.open||S.buzz.winner||S.buzz.locked.includes(pid))return;const p=player(pid);if(!p||p.out)return;
   S.buzz.winner=pid;S.buzz.open=false;pausePixel();stopAudio();if(+S.settings.aTime>0)startTimer(+S.settings.aTime);else pauseTimer();emit('buzz');update()},
  correct(){const q=curQ();if(!q)return;const p=player(S.buzz.winner);if(p)p.score+=q.points;emit('correct');S.reveal=true;pausePixel();pauseTimer();S.buzz.open=false;update()},
- wrong(){const q=curQ();if(!q)return;const p=player(S.buzz.winner);if(p){if(S.settings.minus)p.score-=q.points;S.buzz.locked.push(p.id)}S.buzz.winner=null;emit('wrong');
+ wrong(){const q=curQ();if(!q)return;const p=player(S.buzz.winner);if(p){{const mm=S.settings.minusMode||(S.settings.minus?'full':'none');if(mm==='half')p.score-=Math.round(q.points/2);else if(mm==='full')p.score-=q.points}S.buzz.locked.push(p.id)}S.buzz.winner=null;emit('wrong');
   const left=S.players.filter(x=>!S.buzz.locked.includes(x.id)&&!x.out).length;if(p&&left>0){S.buzz.open=true;if(q.type==='pixel')startPixel();if(S.timer.show){const qt=+S.settings.qTime;if(+S.settings.aTime>0&&qt>0)S.timer={dur:qt,left:qt,running:true,endsAt:now()+qt*1000,show:true};else resumeTimer()}}update()},
  award(pid,d){const p=player(pid);if(p){p.score+=d;update()}},
  timer(cmd,sec){if(cmd==='start'){if(S.timer.running)pauseTimer();else if(S.timer.left>0&&S.timer.left<S.timer.dur)resumeTimer();else startTimer(sec||S.timer.dur)}else if(cmd==='set')startTimer(sec);else if(cmd==='reset')resetTimer(S.timer.dur);else if(cmd==='hide'){pauseTimer();S.timer.show=false}update()},
@@ -563,7 +578,7 @@ function playerView(pid){const p=player(pid)||{};const q=curQ();const inQ=S.scre
  return{t:'pv',title:SHOW.title,screen:S.screen,round:r.name||'',me:{name:p.name,avatar:p.avatar,score:p.score,color:p.color,out:!!p.out,hist:p.hist||[]},fin:r.type==='final'?{per:+(S.fin.perPlayer)||5,fh:p.fh||[],turn:S.fin.phase==='play'&&S.fin.cur===pid,cur:(player(S.fin.cur)||{}).name||'',phase:S.fin.phase,tied:(S.fin.tied||[]).includes(pid)}:null,
   players:[...S.players].sort((a,b)=>b.score-a.score).map(x=>({name:x.name,avatar:x.avatar,score:x.score,online:x.online})),
   q:inQ?{cat:q.cat,points:q.points,type:q.type,text:q.q,label:q.label,unit:q.unit||''}:null,reveal:S.reveal,answer:inQ&&S.reveal?String(q.type==='estimate'?fmtNum(q.a)+(q.unit?' '+q.unit:''):q.a):null,
-  buzz:{open:S.buzz.open,locked:S.buzz.locked.includes(pid),winner:w?w.name:null,me:S.buzz.winner===pid},canType:canType(pid),typed:S.typed&&S.typed.pid===pid&&S.typed.k===qkey()?S.typed.v:null,guessOpen:S.guessOpen&&!(r.type==='final'&&!(S.fin.tied||[]).includes(pid)),myGuess:S.guesses[pid]}}
+  buzz:{at:S.buzzAt||0,open:S.buzz.open,locked:S.buzz.locked.includes(pid),winner:w?w.name:null,me:S.buzz.winner===pid},canType:canType(pid),typed:S.typed&&S.typed.pid===pid&&S.typed.k===qkey()?S.typed.v:null,guessOpen:S.guessOpen&&!(r.type==='final'&&!(S.fin.tied||[]).includes(pid)),myGuess:S.guesses[pid]}}
 
 /* ---------- Links ---------- */
 function baseUrl(){return location.href.split('#')[0].split('?')[0]}
@@ -589,13 +604,13 @@ function ctlMarkup(){const r=SHOW.rounds[S.round];const q=curQ();
  if(r&&r.type==='final'&&(S.screen==='question'||S.fin.phase!=='idle'))center=finalPanel(q,r,q&&q.type==='estimate'?questionPanel(q,r,true):'');
  else if(S.screen==='question'&&q)center=questionPanel(q,r);
  else if(r&&r.type==='board'){const used=S.used[S.round]||{};const rows=Math.max(0,...r.categories.map(c=>c.questions.length));let g='';r.categories.forEach(c=>g+=`<div class="h">${esc(c.name)}</div>`);for(let qi=0;qi<rows;qi++)r.categories.forEach((c,ci)=>{const x=c.questions[qi];g+=x?`<div class="t ${used[ci+'-'+qi]?'used':''}" data-act="openCell" data-c="${ci}" data-q="${qi}">${used[ci+'-'+qi]?`<button class="undo" data-act="unuse" data-c="${ci}" data-q="${qi}" title="Wieder freigeben">↺</button>`:''}${esc(x.points)}<span class="ty">${QTYPES[x.type||'text']}</span></div>`:'<div></div>'});
-  center=`<div class="box"><h3>${esc(r.name)} – Frage anklicken zum Öffnen</h3><div class="mboard" style="grid-template-columns:repeat(${r.categories.length},1fr)">${g}</div><p class="hint">Bereits gespielte Felder sind dunkel und lassen sich trotzdem erneut öffnen. Mit ↺ machst du ein Feld wieder frei (z. B. nach einem Verklicker).</p>${Object.keys(used).length?`<button class="btn sm" data-act="resetBoard">↺ Alle Felder dieser Runde wieder freigeben</button>`:''}</div>`}
+  const pk=player(pickerId());center=`<div class="box"><h3>${esc(r.name)} – Frage anklicken zum Öffnen</h3>${pk?`<div class="wbanner" style="border-color:#3fe0ff;background:#0d2a40;display:flex;align-items:center;gap:10px"><span style="flex:1">🎯 ${esc(pk.avatar)} ${esc(pk.name)} wählt die nächste Frage</span><button class="btn sm" data-act="pick" data-v="-1">◀</button><button class="btn sm" data-act="pick" data-v="1">▶</button></div>`:''}<div class="mboard" style="grid-template-columns:repeat(${r.categories.length},1fr)">${g}</div><p class="hint">Bereits gespielte Felder sind dunkel und lassen sich trotzdem erneut öffnen. Mit ↺ machst du ein Feld wieder frei (z. B. nach einem Verklicker).</p>${Object.keys(used).length?`<button class="btn sm" data-act="resetBoard">↺ Alle Felder dieser Runde wieder freigeben</button>`:''}</div>`}
  else center=`<div class="box"><h3>${r?esc(r.name):'Keine Runde'}</h3><p class="hint">${r?esc(RDESC[r.type]||''):'Lege im Show-Editor eine Runde an.'}</p>${r?`<button class="btn gold" data-act="start">▶ Runde spielen</button>`:''}</div>`;
  center+=`<div class="box"><h3>Tastenkürzel</h3><div class="hint">Leertaste Buzzer frei/sperren · R richtig · F falsch · A Lösung · N nächste Frage · B zurück zum Board · T Timer · P Pixelbild start/pause · 1–9 Buzzer für Spieler 1–9 (wenn jemand im Discord ruft)</div></div>`;
  const T=S.timer;
  const right=`<div class="box"><h3>Vorschau</h3><iframe id="preview" class="preview" src="${esc(baseUrl())}#overlay&preview=1"></iframe></div>
   <div class="box"><h3>Timer</h3><div class="tbig" data-live="tbig">0:00</div><div class="row" style="justify-content:center;margin-top:6px"><button class="btn ${T.running?'on':''}" data-act="timer" data-v="start">${T.running?'❚❚ Pause':'▶ Start'}<kbd>T</kbd></button><button class="btn" data-act="timer" data-v="reset">↺</button>${[10,15,30,60].map(s=>`<button class="btn sm" data-act="timerSet" data-v="${s}">${s}s</button>`).join('')}<button class="btn sm" data-act="timer" data-v="hide">aus</button></div></div>
-  <div class="box"><h3>Spielstand</h3><div class="plist">${S.players.map((p,i)=>`<div class="p ${S.buzz.winner===p.id?'win':''} ${S.buzz.locked.includes(p.id)?'locked':''} ${p.out?'out':''}"><span class="av">${esc(p.avatar)}</span><span class="nm"><span class="dot ${p.online?'on':''}"></span>${esc(p.name)} <small>${i<9?'['+(i+1)+']':''}</small></span><span class="sc">${fmtNum(p.score)}</span><span class="row"><button class="btn sm" data-act="award" data-id="${p.id}" data-v="-${q?q.points:100}">−</button><button class="btn sm" data-act="award" data-id="${p.id}" data-v="${q?q.points:100}">+</button></span></div>`).join('')||'<p class="hint">Noch keine Spieler. Unter „Spieler & Raum“ hinzufügen oder Online-Raum starten.</p>'}</div><p class="hint" style="margin:6px 0 0">+/− nutzt die Punkte der offenen Frage (sonst 100).</p></div>
+  <div class="box"><h3>Spielstand</h3><div class="plist">${S.players.map((p,i)=>`<div class="p ${S.buzz.winner===p.id?'win':''} ${r&&r.type==='board'&&S.screen!=='question'&&pickerId()===p.id?'pick':''} ${S.buzz.locked.includes(p.id)?'locked':''} ${p.out?'out':''}"><span class="av">${esc(p.avatar)}</span><span class="nm"><span class="dot ${p.online?'on':''}"></span>${esc(p.name)} <small>${i<9?'['+(i+1)+']':''}</small></span><span class="sc">${fmtNum(p.score)}</span><span class="row"><button class="btn sm" data-act="award" data-id="${p.id}" data-v="-${q?q.points:100}">−</button><button class="btn sm" data-act="award" data-id="${p.id}" data-v="${q?q.points:100}">+</button></span></div>`).join('')||'<p class="hint">Noch keine Spieler. Unter „Spieler & Raum“ hinzufügen oder Online-Raum starten.</p>'}</div><p class="hint" style="margin:6px 0 0">+/− nutzt die Punkte der offenen Frage (sonst 100).</p></div>
   <div class="box"><h3>Sounds</h3><div class="row">${Object.entries(SFX).map(([k,[l]])=>`<button class="btn sm" data-act="sfx" data-v="${k}">${l}</button>`).join('')}</div></div>`;
  return `<div class="ctl"><div>${left}</div><div>${center}</div><div>${right}</div></div>`}
 
@@ -608,7 +623,7 @@ function questionPanel(q,r,onlyExtra){const w=player(S.buzz.winner);let media=''
  const bz=q.type!=='estimate';
  return `<div class="box qpanel"><div class="meta"><span class="chip">${esc(q.cat)}</span>${r.type!=='final'?`<span class="chip g">${q.points} Punkte</span>`:''}<span class="chip">${QTYPES[q.type]||(q.type==='estimate'?'Schätzfrage':'Finale')}</span>${q.label?`<span class="hint">${esc(q.label)}</span>`:''}</div>
   <div class="qtext">${esc(q.q)}</div><div class="secret"><small>Lösung (nur du siehst das)</small>${esc(q.type==='estimate'?fmtNum(q.a)+' '+(q.unit||''):q.a)}</div>${media}
-  ${w?`<div class="wbanner">${esc(w.avatar)} ${esc(w.name)} hat gebuzzert!</div>`:''}${typedBox()}
+  ${w?`<div class="wbanner">${esc(w.avatar)} ${esc(w.name)} hat gebuzzert!</div>`:''}${typedBox()}${S.buzzAt&&!S.buzz.open&&!w?`<div class="wbanner">⏱ Buzzer wird freigegeben in <span data-live="bcd" data-at="${S.buzzAt}">${Math.max(0,Math.ceil((S.buzzAt-now())/1000))}</span> s</div>`:''}
   <div class="actions">${bz?`<button class="btn ${S.buzz.open?'ok':''}" data-act="buzzToggle">${S.buzz.open?'🔓 Buzzer offen':'🔒 Buzzer freigeben'}<kbd>Leer</kbd></button><button class="btn ok" data-act="correct" ${w?'':'disabled'}>✓ Richtig<kbd>R</kbd></button><button class="btn bad" data-act="wrong" ${w?'':'disabled'}>✗ Falsch<kbd>F</kbd></button>`:''}
   <button class="btn gold" data-act="reveal">${S.reveal?'🙈 Lösung verbergen':'👁 Lösung zeigen'}<kbd>A</kbd></button>
   ${r.type==='board'?`<button class="btn" data-act="toBoard">↩ Zurück zum Board<kbd>B</kbd></button>`:`<button class="btn" data-act="prev">◀ Vorherige</button><button class="btn pri" data-act="next">Nächste ▶<kbd>N</kbd></button>`}</div>
@@ -655,8 +670,10 @@ function setMarkup(){const s=S.settings;const sel=(k,opts)=>`<select data-set="$
   <label>Timer pro Frage (Sek., 0 = aus)</label><input type="number" min="0" data-set="qTime" value="${s.qTime}">
   <label>Antwortzeit nach Buzz (Sek., 0 = aus)</label><input type="number" min="0" data-set="aTime" value="${s.aTime}">
   <label>Pixelbild-Dauer (Standard, Sek.)</label><input type="number" min="3" data-set="pixelTime" value="${s.pixelTime}">
-  <label>Punktabzug bei falscher Antwort</label>${sel('minus',[[true,'ja'],[false,'nein']])}
-  <label>Buzzer beim Öffnen der Frage sofort frei</label>${sel('autoOpen',[[false,'nein, ich gebe frei'],[true,'ja']])}
+  <label>Punktabzug bei falscher Antwort</label>${sel('minusMode',[['half','ja, halbe Punktzahl (500 → −250)'],['full','ja, volle Punktzahl'],['none','nein']])}
+  <label>Buzzer automatisch freigeben</label>${sel('buzzDelay',[[0,'aus'],[2,'nach 2 Sekunden'],[3,'nach 3 Sekunden'],[4,'nach 4 Sekunden'],[5,'nach 5 Sekunden']])}
+  <p class="hint" style="grid-column:1/-1;margin:0">Alle sehen einen Countdown bis zur Freigabe. Bei Musikfragen gibst du selbst frei (Leertaste), weil erst die Musik laufen soll.</p>
+  <label>Ohne Countdown sofort frei</label>${sel('autoOpen',[[false,'nein'],[true,'ja']])}
  </div></div>
  <div class="box"><h3>Online</h3><div class="form">
   <label>Online-Adresse von quizshow.html</label><input type="text" data-set="publicUrl" placeholder="https://deinname.github.io/quizshow/quizshow.html" value="${esc(s.publicUrl)}">
@@ -726,10 +743,11 @@ function onModClick(e){const b=e.target.closest('[data-act],[data-tab],[data-cop
   case 'pmove':{const i=S.players.findIndex(p=>p.id===id);if(i>0){const [p]=S.players.splice(i,1);S.players.splice(i-1,0,p)}return update()}
   case 'unuse':{const u=S.used[S.round];if(u)delete u[b.dataset.c+'-'+b.dataset.q];return update()}
   case 'resetBoard':S.used[S.round]={};return update();
+  case 'pick':S.pick=(+S.pick||0)+(+v);return update();
   case 'modAv':S.settings.modAv=v;return update();
   case 'modImgDel':S.settings.modImg='';return update();
   case 'resetScores':S.players.forEach(p=>{p.score=0;p.fh=[];p.out=false});S.fin=freshFin();return update();
-  case 'resetGame':S.players.forEach(p=>{p.score=0;p.fh=[];p.out=false});S.fin=freshFin();S.used={};S.cell=null;S.item=0;S.round=0;S.reveal=false;S.screen='title';return update();
+  case 'resetGame':S.pick=0;S.players.forEach(p=>{p.score=0;p.fh=[];p.out=false});S.fin=freshFin();S.used={};S.cell=null;S.item=0;S.round=0;S.reveal=false;S.screen='title';return update();
   case 'exportShow':return exportShow();
   case 'reloadQuizJs':localStorage.removeItem('qs.show');location.reload();return;
   case 'edSel':edRound=+v;return edChanged(true);
@@ -805,10 +823,10 @@ function runPlay(){document.body.className='play';document.title='Quizshow – B
  function setVol(v){MVOL=v/100;AUD.volume=v/100;if(actx&&actx._m)actx._m.gain.value=MVOL}
  function sndBtn(){const b=$('#psb');if(b)b.textContent=PSOUND?'🔊 Ton an':'🔇 Ton aus';const h=$('#psh');if(h)h.textContent=PSOUND?'Läuft der Stream nebenher? Dann dort oder hier stumm schalten.':''}
  let lastFx;addEventListener('pointerdown',()=>{ac();if(pst)syncAudio(pst)});
- function applyStage(m){if(m.ts)clockOff=Math.round(now()-m.ts);pst=m.s;pshow=m.show;skeleton();const bg=pst.settings.bg;$('#pbg').className='bg-'+(bg==='transparent'||bg==='green'||!bg?'neon':bg);if(pst.fx&&pst.fx.id!==lastFx){if(lastFx!==undefined&&PSOUND)playSfx(pst.fx.n);lastFx=pst.fx.id}else if(lastFx===undefined)lastFx=pst.fx?pst.fx.id:null;syncAudio(pst);preloadAudio(pst,pshow);const view=$('#view');const {key,html}=overlayMarkup(pst,pshow,prevKey);prevKey=key;view.innerHTML=html;liveTick(view,pst,pshow)}
- (function loop(){const v=$('#view');if(pst&&v)liveTick(v,pst,pshow);requestAnimationFrame(loop)})();
+ function applyStage(m){if(m.ts)clockOff=Math.round(now()-m.ts);pst=m.s;pshow=m.show;skeleton();const bg=pst.settings.bg;$('#pbg').className='bg-'+(bg==='transparent'||bg==='green'||!bg?'neon':bg);if(pst.fx&&pst.fx.id!==lastFx){if(lastFx!==undefined&&PSOUND)playSfx(pst.fx.n);lastFx=pst.fx.id}else if(lastFx===undefined)lastFx=pst.fx?pst.fx.id:null;syncAudio(pst);preloadAudio(pst,pshow);const view=$('#view');const {key,html}=overlayMarkup(pst,pshow,prevKey);prevKey=key;if(html!==view._h){view._h=html;view.innerHTML=html;calmAnims(view,key)}liveTick(view,pst,pshow)}
+ (function loop(){const v=$('#view');if(pst&&v)liveTick(v,pst,pshow);const ui=$('#pui');if(ui&&pst)liveTick(ui,pst,pshow);requestAnimationFrame(loop)})();
  function draw(){if(!pv)return;skeleton();const og=$('#gv'),keep=og&&document.activeElement===og?og.value:null;const oa=$('#av'),keepA=oa?oa.value:null,focA=oa&&document.activeElement===oa;const b=pv.buzz,q=pv.q;let cls='',lbl='';
-  if(pv.me.out){cls='other';lbl='Du bist raus 😢'}else if(pv.fin&&pv.fin.phase==='play'){cls=pv.fin.turn?'me':'other';lbl=pv.fin.turn?'Du bist dran!<br><small style="font-size:20px">Antworte im Discord</small>':esc(pv.fin.cur)+'<br>ist dran'}else if(b.me){cls='me';lbl='Du bist dran!'}else if(b.winner){cls='other';lbl=esc(b.winner)+'<br>war schneller'}else if(b.locked){cls='other';lbl='Für diese Frage gesperrt'}else if(b.open){cls='open';lbl='BUZZ!'}else{cls='';lbl='Warte…'}
+  if(pv.me.out){cls='other';lbl='Du bist raus 😢'}else if(pv.fin&&pv.fin.phase==='play'){cls=pv.fin.turn?'me':'other';lbl=pv.fin.turn?'Du bist dran!<br><small style="font-size:20px">Antworte im Discord</small>':esc(pv.fin.cur)+'<br>ist dran'}else if(b.me){cls='me';lbl='Du bist dran!'}else if(b.winner){cls='other';lbl=esc(b.winner)+'<br>war schneller'}else if(b.locked){cls='other';lbl='Für diese Frage gesperrt'}else if(b.open){cls='open';lbl='BUZZ!'}else if(b.at&&q){cls='cd';lbl=`<div><div style="font-size:20px">Buzzer frei in</div><b data-live="bcd" data-at="${b.at}" style="font-size:90px;line-height:1">${Math.max(0,Math.ceil((b.at-hnow())/1000))}</b></div>`}else{cls='';lbl='Warte…'}
   if(pressed&&!b.me&&!b.winner)lbl='…';
   const est=q&&q.type==='estimate';
   $('#pui').innerHTML=`<div class="card me" style="border-color:${esc(pv.me.color)}"><span class="av">${esc(pv.me.avatar)}</span><span class="nm">${esc(pv.me.name)}${pv.fin?`<br><span class="lives">${Array.from({length:pv.fin.per},(_,i)=>{const x=pv.fin.fh[i];return `<span class="${x===true?'y':x===false?'n':''}">${x===true?'✓':x===false?'✗':''}</span>`}).join('')}</span>`:''}</span><span class="sc">${fmtNum(pv.me.score)}</span></div>

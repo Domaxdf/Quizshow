@@ -41,6 +41,8 @@ Ohne Online-Raum kannst du mit den Tasten **1 bis 9** für Spieler 1 bis 9 buzze
 
 **Board ausblenden und Felder zurücksetzen:** Solange das Board zu sehen ist, wird der gelbe Knopf zu „🙈 Board ausblenden“. Dann sehen die Zuschauer nur noch die leere Bühne. Das geht auch jederzeit mit „🙈 Leer (nichts zeigen)“. Gespielte Felder haben im Pult oben rechts einen kleinen ↺-Knopf, damit machst du sie wieder frei. Unter dem Board setzt „Alle Felder dieser Runde wieder freigeben“ die ganze Runde zurück, die Punkte bleiben dabei erhalten.
 
+**Wer wählt, Countdown und Minuspunkte:** Auf dem Board zeigt ein blauer Rahmen „WÄHLT“, wer die nächste Frage aussucht (in der Reihenfolge der Spielerliste, mit ◀ ▶ im Pult korrigierbar). Nach dem Öffnen einer Frage läuft ein Countdown (Standard 3 Sekunden), danach ist der Buzzer automatisch frei. Bei Musikfragen gibst du selbst frei. Eine falsche Antwort kostet die halbe Punktzahl. Alles einstellbar unter „⚙️ Einstellungen“.
+
 **Einzelspiel oder große Gameshow:** Spiel einfach nur eine Runde (z. B. nur das Board) oder alle nacheinander. Die Punkte zählen über alle Runden. Mit „📊 Punktestand“ und „🏆 Siegerehrung“ zeigst du Zwischenstände und das Ende.
 
 ## Fragen bearbeiten
