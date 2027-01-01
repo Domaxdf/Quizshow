@@ -31,6 +31,16 @@ Ohne Online-Raum kannst du mit den Tasten **1 bis 9** für Spieler 1 bis 9 buzze
 | P | Pixelbild starten / anhalten |
 | 1–9 | Buzzer für Spieler 1–9 |
 
+## Vom Handy aus moderieren
+
+Öffne die Online-Adresse im Handy-Browser, das Pult schaltet automatisch auf die Handy-Ansicht um.
+
+- **Spiel → Board:** Das Board darf breiter als der Bildschirm sein, wisch es einfach nach links und rechts.
+- **Frage:** Buzzer, Richtig, Falsch, Lösung und Zurück liegen fest am unteren Rand. Mit 🔔 beim Spielstand buzzerst du für jemanden, der nur im Discord ruft.
+- **Ablauf:** Titel, Lobby, Punktestand und Runden. **Extras:** Vorschau und Sounds.
+- Lass den Browser im Vordergrund. Das Display bleibt von selbst an. Wechselst du länger in eine andere App, kann Android die Verbindung zu den Mitspielern trennen.
+- Punkte, Raumcode und eigene Fragen sind pro Gerät gespeichert. Schick die Overlay-Adresse deshalb vom Handy an den PC, auf dem OBS läuft („Optionen“ → „An PC schicken“), und stell dort „Musik & Sounds abspielen in“ auf „dem Overlay“, damit der Ton im Stream landet.
+
 ## Runden-Typen
 
 - **Fragen-Board:** Kategorien mit Punktwerten. Jede Frage kann Text, Bild, Pixelbild oder Musik sein.
