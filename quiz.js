@@ -8,39 +8,39 @@ window.QUIZ = {
       type: "board", name: "Fragen-Board",
       categories: [
         { name: "Gaming", questions: [
-          { points: 100, type: "text", q: "Wie viele Spieler sind bei Schach gleichzeitig am Brett?", a: "Zwei" },
-          { points: 200, type: "text", q: "Wofür steht die Abkürzung „NPC“?", a: "Non-Player Character" },
-          { points: 300, type: "text", q: "Wie viele Felder hat ein Schachbrett?", a: "64" },
-          { points: 400, type: "text", q: "Wie heißt der Spielmodus, in dem man bei einem Tod komplett von vorne beginnen muss?", a: "Permadeath / Hardcore" },
-          { points: 500, type: "text", q: "Aus welchem Land stammt das Spiel Tetris?", a: "Sowjetunion (heute Russland)" }
+          { points: 100, type: "text", q: "In welchem Spiel baut man mit Blöcken und muss sich vor Creepern in Acht nehmen?", a: "Minecraft" },
+          { points: 200, type: "text", q: "Wie heißt der Bruder von Super Mario?", a: "Luigi" },
+          { points: 300, type: "text", q: "Welches gelbe Pokémon ist der treue Begleiter von Ash?", a: "Pikachu" },
+          { points: 400, type: "text", q: "Wie heißt der Held, den man in „The Legend of Zelda“ meistens spielt?", a: "Link" },
+          { points: 500, type: "text", q: "Wie heißt die Stadt, in der „GTA V“ spielt?", a: "Los Santos" }
         ]},
         { name: "Filme & Serien", questions: [
-          { points: 100, type: "text", q: "Wie heißt die Zauberschule, die Harry Potter besucht?", a: "Hogwarts" },
-          { points: 200, type: "text", q: "Wie heißt der Hobbit, der in „Der Herr der Ringe“ den Ring zum Schicksalsberg bringt?", a: "Frodo Beutlin" },
-          { points: 300, type: "text", q: "In welcher Stadt leben die Simpsons?", a: "Springfield" },
-          { points: 400, type: "text", q: "Wie heißt die Kleinstadt in Indiana, in der „Stranger Things“ spielt?", a: "Hawkins" },
-          { points: 500, type: "text", q: "Welcher Film hat als erster nicht-englischsprachiger Film den Oscar als „Bester Film“ gewonnen?", a: "Parasite (2020)" }
+          { points: 100, type: "text", q: "Wie heißt der kleine Clownfisch, den sein Vater im ganzen Ozean sucht?", a: "Nemo" },
+          { points: 200, type: "text", q: "Wie heißt der Schneemann in „Die Eiskönigin“?", a: "Olaf" },
+          { points: 300, type: "text", q: "Welcher Superheld heißt im echten Leben Bruce Wayne?", a: "Batman" },
+          { points: 400, type: "text", q: "In welcher Serie wird ein Chemielehrer zum Drogenkoch?", a: "Breaking Bad" },
+          { points: 500, type: "text", q: "Welcher Schauspieler spielt Jack in „Titanic“?", a: "Leonardo DiCaprio" }
         ]},
         { name: "Musik", questions: [
-          { points: 100, type: "text", q: "Wer singt „Shape of You“?", a: "Ed Sheeran" },
-          { points: 200, type: "text", q: "Von welcher Band stammt „Bohemian Rhapsody“?", a: "Queen" },
-          { points: 300, type: "text", q: "Welcher Deutschrapper landete 2015 mit „Astronaut“ (mit Andreas Bourani) einen Riesenhit?", a: "Sido" },
-          { points: 400, type: "text", q: "Welcher Rapper hat die meisten Nummer-1-Hits in den deutschen Single-Charts und hat dabei sogar die Beatles überholt?", a: "Capital Bra" },
-          { points: 500, type: "text", q: "Welche Sängerin heißt mit bürgerlichem Namen Stefani Germanotta?", a: "Lady Gaga" }
+          { points: 100, type: "text", q: "Welcher Sänger wird „King of Pop“ genannt?", a: "Michael Jackson" },
+          { points: 200, type: "text", q: "Wer singt „Atemlos durch die Nacht“?", a: "Helene Fischer" },
+          { points: 300, type: "text", q: "Wie viele Saiten hat eine normale Gitarre?", a: "Sechs" },
+          { points: 400, type: "text", q: "Aus welchem Land kommt die Band ABBA?", a: "Schweden" },
+          { points: 500, type: "text", q: "Mit welchem Lied gewann Lena 2010 den Eurovision Song Contest?", a: "„Satellite“" }
         ]},
         { name: "Allgemein-wissen", questions: [
-          { points: 100, type: "text", q: "Wie viele Kontinente gibt es?", a: "Sieben" },
-          { points: 200, type: "text", q: "Welches ist das größte Organ des Menschen?", a: "Die Haut" },
-          { points: 300, type: "text", q: "Wie heißt die Hauptstadt von Kanada?", a: "Ottawa" },
-          { points: 400, type: "text", q: "Welches chemische Element hat das Symbol „Au“?", a: "Gold" },
-          { points: 500, type: "text", q: "In welchem Jahr fiel die Berliner Mauer?", a: "1989" }
+          { points: 100, type: "text", q: "Welche Farbe entsteht, wenn man Blau und Gelb mischt?", a: "Grün" },
+          { points: 200, type: "text", q: "Wie viele Bundesländer hat Deutschland?", a: "16" },
+          { points: 300, type: "text", q: "Wie heißt die Hauptstadt von Spanien?", a: "Madrid" },
+          { points: 400, type: "text", q: "Welches Land ist nach Fläche das größte der Welt?", a: "Russland" },
+          { points: 500, type: "text", q: "In welchem Jahr betrat der erste Mensch den Mond?", a: "1969" }
         ]},
         { name: "Unnützes Wissen", questions: [
-          { points: 100, type: "text", q: "Wie viele Herzen hat ein Oktopus?", a: "Drei" },
-          { points: 200, type: "text", q: "Welche Farbe hat das Blut von Hummern?", a: "Blau" },
-          { points: 300, type: "text", q: "Wie viele Zeitzonen hat Frankreich (inkl. Überseegebiete)?", a: "Zwölf" },
-          { points: 400, type: "text", q: "Welches Tier schläft im Stehen und hat keine Gallenblase?", a: "Das Pferd" },
-          { points: 500, type: "text", q: "Wie lange dauert ein Tag auf der Venus ungefähr (in Erdtagen)?", a: "Etwa 243 Tage" }
+          { points: 100, type: "text", q: "Welches fliegende Säugetier schläft kopfüber?", a: "Die Fledermaus" },
+          { points: 200, type: "text", q: "Was ist die Banane botanisch gesehen: Beere, Nuss oder Steinfrucht?", a: "Eine Beere" },
+          { points: 300, type: "text", q: "Welches süße Lebensmittel wird bei richtiger Lagerung praktisch nie schlecht?", a: "Honig" },
+          { points: 400, type: "text", q: "Welches Fabelwesen ist das Nationaltier von Schottland?", a: "Das Einhorn" },
+          { points: 500, type: "text", q: "Welches australische Tier macht würfelförmige Häufchen?", a: "Der Wombat" }
         ]}
       ]
     },
@@ -48,39 +48,39 @@ window.QUIZ = {
       type: "board", name: "Doppel-Board",
       categories: [
         { name: "Anime", questions: [
-          { points: 200, type: "text", q: "Wie heißt der Ninja mit dem Fuchsgeist in sich, der unbedingt Hokage werden will?", a: "Naruto Uzumaki" },
-          { points: 400, type: "text", q: "Wie heißt der Pirat mit dem Strohhut, der König der Piraten werden will?", a: "Monkey D. Ruffy (Luffy)" },
-          { points: 600, type: "text", q: "Wie heißt das Notizbuch, mit dem Light Yagami Menschen tötet, indem er ihre Namen hineinschreibt?", a: "Death Note" },
-          { points: 800, type: "text", q: "Welches japanische Studio hat „Chihiros Reise ins Zauberland“ gemacht?", a: "Studio Ghibli" },
-          { points: 1000, type: "text", q: "Wie lautet Gokus Saiyajin-Name in Dragon Ball?", a: "Kakarott" }
+          { points: 200, type: "text", q: "Wie viele Dragon Balls muss man sammeln, um sich etwas wünschen zu können?", a: "Sieben" },
+          { points: 400, type: "text", q: "In welchem Anime versteckt sich die Menschheit hinter riesigen Mauern vor Titanen?", a: "Attack on Titan" },
+          { points: 600, type: "text", q: "Wie heißt der glatzköpfige Held, der jeden Gegner mit einem Schlag besiegt?", a: "Saitama (One Punch Man)" },
+          { points: 800, type: "text", q: "Wie heißt Tanjiros Schwester in „Demon Slayer“, die zum Dämon wird?", a: "Nezuko" },
+          { points: 1000, type: "text", q: "Wie heißt Sailor Moon in der deutschen Fassung, wenn sie nicht verwandelt ist?", a: "Bunny Tsukino (im Original Usagi)" }
         ]},
         { name: "Sport", questions: [
-          { points: 200, type: "text", q: "Wie viele Spieler einer Fußballmannschaft stehen gleichzeitig auf dem Platz?", a: "Elf" },
-          { points: 400, type: "text", q: "In welcher Sportart gibt es einen „Slam Dunk“?", a: "Basketball" },
-          { points: 600, type: "text", q: "Wie oft wurde die deutsche Männer-Nationalmannschaft Fußball-Weltmeister?", a: "Viermal (1954, 1974, 1990, 2014)" },
-          { points: 800, type: "text", q: "Wie lang ist ein Marathon?", a: "42,195 km" },
-          { points: 1000, type: "text", q: "Welches Land hat insgesamt die meisten Medaillen bei Olympischen Winterspielen gewonnen?", a: "Norwegen" }
+          { points: 200, type: "text", q: "Wie viele Ringe hat das olympische Symbol?", a: "Fünf" },
+          { points: 400, type: "text", q: "In welcher Rennserie wurde Michael Schumacher siebenmal Weltmeister?", a: "Formel 1" },
+          { points: 600, type: "text", q: "Wie nennt man es, wenn ein Spieler drei Tore in einem Spiel schießt?", a: "Hattrick" },
+          { points: 800, type: "text", q: "Wie viele Löcher hat eine normale Golfrunde?", a: "18" },
+          { points: 1000, type: "text", q: "In welchem Land fanden 1896 die ersten Olympischen Spiele der Neuzeit statt?", a: "Griechenland (Athen)" }
         ]},
         { name: "Essen & Trinken", questions: [
-          { points: 200, type: "text", q: "Aus welchem Land stammt Sushi?", a: "Japan" },
-          { points: 400, type: "text", q: "Welche Frucht ist die Hauptzutat von Guacamole?", a: "Avocado" },
-          { points: 600, type: "text", q: "Aus welcher Milch wird der original italienische „Mozzarella di Bufala“ gemacht?", a: "Büffelmilch" },
-          { points: 800, type: "text", q: "Welches Gewürz gilt als das teuerste der Welt?", a: "Safran" },
-          { points: 1000, type: "text", q: "In welcher Stadt wurde der Döner im Brot, wie wir ihn kennen, der bekanntesten Geschichte nach erfunden?", a: "Berlin" }
+          { points: 200, type: "text", q: "Aus welchem Gemüse macht man klassische Pommes?", a: "Kartoffeln" },
+          { points: 400, type: "text", q: "Aus welchem Getreide wird Popcorn gemacht?", a: "Mais" },
+          { points: 600, type: "text", q: "Aus welcher Frucht werden Rosinen gemacht?", a: "Weintrauben" },
+          { points: 800, type: "text", q: "Was ist die Hauptzutat von Hummus?", a: "Kichererbsen" },
+          { points: 1000, type: "text", q: "Welcher italienische Frischkäse gehört klassisch ins Tiramisu?", a: "Mascarpone" }
         ]},
         { name: "Flaggen", questions: [
-          { points: 200, type: "image", q: "Zu welchem Land gehört diese Flagge?", a: "Japan", media: "media/flagge-japan.png" },
-          { points: 400, type: "image", q: "Zu welchem Land gehört diese Flagge?", a: "Schweden", media: "media/flagge-schweden.png" },
-          { points: 600, type: "image", q: "Zu welchem Land gehört diese Flagge?", a: "Griechenland", media: "media/flagge-griechenland.png" },
-          { points: 800, type: "image", q: "Zu welchem Land gehört diese Flagge?", a: "Kolumbien", media: "media/flagge-kolumbien.png" },
-          { points: 1000, type: "image", q: "Zu welchem Land gehört diese Flagge?", a: "Bangladesch", media: "media/flagge-bangladesch.png" }
+          { points: 200, type: "image", q: "Zu welchem Land gehört diese Flagge?", a: "Italien", media: "media/flagge-italien.png" },
+          { points: 400, type: "image", q: "Zu welchem Land gehört diese Flagge?", a: "Türkei", media: "media/flagge-tuerkei.png" },
+          { points: 600, type: "image", q: "Zu welchem Land gehört diese Flagge?", a: "Finnland", media: "media/flagge-finnland.png" },
+          { points: 800, type: "image", q: "Zu welchem Land gehört diese Flagge?", a: "Jamaika", media: "media/flagge-jamaika.png" },
+          { points: 1000, type: "image", q: "Zu welchem Land gehört diese Flagge?", a: "Thailand", media: "media/flagge-thailand.png" }
         ]},
         { name: "Internet & Memes", questions: [
-          { points: 200, type: "text", q: "Wofür steht „LOL“?", a: "Laughing out loud" },
-          { points: 400, type: "text", q: "Zu welchem Konzern gehört Instagram?", a: "Meta (früher Facebook)" },
-          { points: 600, type: "text", q: "Wie heißt Twitter seit 2023?", a: "X" },
-          { points: 800, type: "text", q: "Wie heißt das allererste Video, das 2005 auf YouTube hochgeladen wurde?", a: "„Me at the zoo“" },
-          { points: 1000, type: "text", q: "In welchem Jahr ist Twitch gestartet?", a: "2011" }
+          { points: 200, type: "text", q: "Was bedeuten zwei blaue Häkchen bei WhatsApp?", a: "Die Nachricht wurde gelesen" },
+          { points: 400, type: "text", q: "Wofür steht „GG“ am Ende eines Spiels?", a: "Good Game" },
+          { points: 600, type: "text", q: "Welche Hunderasse ist auf dem „Doge“-Meme zu sehen?", a: "Shiba Inu" },
+          { points: 800, type: "text", q: "Welcher Song läuft, wenn man „gerickrollt“ wird?", a: "„Never Gonna Give You Up“ (Rick Astley)" },
+          { points: 1000, type: "text", q: "Die „Nyan Cat“ fliegt mit einem Regenbogen durchs All. Was ist ihr Körper?", a: "Ein Pop-Tart (Toastgebäck)" }
         ]}
       ]
     },
